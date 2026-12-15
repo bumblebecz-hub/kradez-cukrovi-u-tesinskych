@@ -3,108 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kdo snědl Bláně vánoční cukroví?</title>
+  <meta name="theme-color" content="#16382f">
+  <title>Krádež cukroví u Těšínských</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main id="app">
-    <section id="intro" class="intro-screen" aria-label="Úvod hry">
-      <div class="intro-art" aria-hidden="true">
-        <div class="intro-window"></div>
-        <div class="intro-tree">✦</div>
-        <div class="intro-cookie">🍪</div>
-        <div class="intro-sparkle sparkle-one">✳</div>
-        <div class="intro-sparkle sparkle-two">✦</div>
-        <div class="intro-snow"></div>
+    <section id="intro" class="intro" aria-label="Úvod hry">
+      <div class="intro-visual" aria-hidden="true">
+        <div class="winter-glow"></div>
+        <div class="moon"></div>
+        <div class="snow snow-a"></div>
+        <div class="snow snow-b"></div>
+        <div class="window-hero">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cookie-hero"><span></span></div>
+        <div class="tree-hero"><i></i><b></b></div>
       </div>
-      <div class="intro-content">
-        <div class="intro-brand"><span class="brand-icon">✳</span><span>VÁNOČNÍ DETEKTIVNÍ PŘÍBĚH</span></div>
+      <div class="intro-copy">
+        <p class="edition"><span>✦</span> Vánoční případ 24</p>
         <h1>Krádež cukroví<br><em>u Těšínských</em></h1>
-        <div class="intro-rule"><span>✦</span></div>
-        <button id="enterHouse" class="primary-button" type="button">Hrát <span>→</span></button>
+        <p class="intro-lead">Blanka přijde do kuchyně a všechny plechy jsou prázdné. U stolu sedí rodina, která si všichni vzájemně odporuje.</p>
+        <button id="playButton" class="play-button" type="button">
+          <span>Začít vyšetřování</span><b>→</b>
+        </button>
       </div>
     </section>
 
     <section id="game" class="game hidden" aria-label="Herní svět">
       <header class="topbar">
-        <a class="case-title" href="#" aria-label="Případ č. 24">
-          <span class="case-mark">✳</span>
-          <span><small>PŘÍPAD Č. 24</small><strong>Vánoční cukroví</strong></span>
-        </a>
-        <div class="case-progress"><span class="progress-label">VYSLECHNUTO</span><span id="progressText">0 / 6 osob</span><span class="progress-track"><i id="progressBar"></i></span></div>
-        <div class="top-actions">
-          <button id="accuseButton" class="accuse-button" type="button" disabled title="Nejdřív vyslechni všechny podezřelé">Obvinit <span>→</span></button>
+        <button class="brand" id="brandButton" type="button" aria-label="Zpět na úvod">
+          <span class="brand-mark">✦</span>
+          <span><small>Případ 24</small><strong>Cukroví v ohrožení</strong></span>
+        </button>
+        <div class="progress">
+          <div class="progress-copy"><span>Vyslechnuto</span><strong id="progressText">0 / 6</strong></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
         </div>
+        <button id="accuseButton" class="accuse-button" type="button" disabled>
+          Obvinit <span>→</span>
+        </button>
       </header>
 
-      <div class="game-layout">
-        <nav class="room-nav" aria-label="Místnosti">
-          <div class="nav-caption">DŮM TĚŠÍNSKÝCH</div>
-          <button class="room-button active" data-room="kitchen" type="button"><span class="room-icon">01</span><span class="room-name">Kuchyň</span><i></i></button>
-          <button class="room-button" data-room="living" type="button"><span class="room-icon">02</span><span class="room-name">Obývák</span><i></i></button>
-          <button class="room-button" data-room="bedroom" type="button"><span class="room-icon">03</span><span class="room-name">Ložnice</span><i></i></button>
-          <button class="room-button" data-room="smoking" type="button"><span class="room-icon">04</span><span class="room-name">Kuřárna</span><i></i></button>
-          <button class="room-button" data-room="office" type="button"><span class="room-icon">05</span><span class="room-name">Pracovna</span><i></i></button>
-          <button class="room-button" data-room="playroom" type="button"><span class="room-icon">06</span><span class="room-name">Dětský pokoj</span><i></i></button>
-          <div class="nav-note"><span id="interviewCount">0 / 6</span><p>členů rodiny<br>vyslechnuto</p></div>
-        </nav>
+      <div class="case-layout">
+        <aside class="room-rail" aria-label="Místnosti">
+          <p>Těšínští · patro</p>
+          <nav id="roomNav"></nav>
+        </aside>
 
-        <div class="stage-wrap">
-          <div class="stage-header">
-            <div class="room-heading">
-              <p id="roomKicker">PŘÍZEMÍ <span>·</span> 16:20</p>
-              <h2 id="roomTitle">Kuchyň</h2>
+        <section class="case-main">
+          <header class="room-header">
+            <div>
+              <p id="roomKicker"></p>
+              <h2 id="roomTitle"></h2>
             </div>
-            <div class="room-tools">
-              <span id="roomStatus" class="room-status">1 osoba k výslechu</span>
-              <span id="interviewStatus" class="interview-status">0 / 6 vyslechnuto</span>
-              <span class="click-hint"><i></i> Klikni na člena rodiny a promluv si s ním</span>
+            <div class="room-meta">
+              <span id="roomTime"></span>
+              <span id="roomStatus"></span>
             </div>
-          </div>
-          <div id="room" class="room-stage" aria-live="polite"></div>
-          <div class="stage-footer">
-            <div><span class="footer-key">VYŠETŘOVATELKA</span><strong>Blanka Těšínská</strong></div>
-            <p id="roomDescription">Plechy jsou prázdné. Kde začít hledat?</p>
-          </div>
-        </div>
+          </header>
+          <div id="scene" class="scene" aria-live="polite"></div>
+          <footer class="case-footer">
+            <div class="footer-avatar" id="footerAvatar">BT</div>
+            <div>
+              <small>Tvůj případ</small>
+              <strong id="caseHint">Promluv si s někým z rodiny a porovnej, co ti řekl.</strong>
+            </div>
+          </footer>
+        </section>
       </div>
     </section>
 
-    <section id="interviewModal" class="modal hidden" aria-label="Výslech podezřelého">
-      <article class="modal-card interview-card">
-        <button id="closeInterview" class="close-button modal-close" type="button" aria-label="Zavřít výslech">×</button>
-        <div class="interview-person">
-          <div id="interviewPortrait" class="interview-portrait"></div>
-          <div><p class="eyebrow">RODINNÝ VÝSLECH</p><h2 id="interviewName"></h2><p id="interviewRole"></p></div>
-        </div>
-        <div id="interviewDialogue" class="interview-dialogue"></div>
-        <div id="interviewTopics" class="interview-topics"></div>
-        <div class="interview-controls">
-          <span id="interviewStep">0 / 3 témat probráno</span>
-          <button id="interviewNext" class="primary-button" type="button">Ukončit rozhovor <span>✓</span></button>
-        </div>
-      </article>
-    </section>
-
-    <section id="accusationModal" class="modal hidden" aria-label="Výběr podezřelého">
-      <div class="modal-card accusation-card">
-        <button class="close-button modal-close" type="button" aria-label="Zavřít">×</button>
-        <p class="eyebrow">Konečné rozhodnutí</p>
-        <h2>Kdo snědl cukroví?</h2>
-        <p>Vyslechni všech šest členů rodiny a zvaž, čí výpověď si odporuje.</p>
-        <div id="suspects" class="suspects"></div>
+    <section id="interviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Rozhovor">
+      <div class="conversation">
+        <button id="closeInterview" class="modal-close" type="button" aria-label="Zavřít rozhovor">×</button>
+        <header class="conversation-person">
+          <div id="portrait" class="portrait"></div>
+          <div>
+            <p>Rodinný rozhovor</p>
+            <h2 id="personName"></h2>
+            <span id="personRole"></span>
+          </div>
+        </header>
+        <div id="conversationLog" class="conversation-log"></div>
+        <div id="topicList" class="topic-list"></div>
+        <footer class="conversation-footer">
+          <span id="topicCount">0 / 3 témat</span>
+          <button id="finishInterview" class="done-button" type="button">Zavřít rozhovor <b>✓</b></button>
+        </footer>
       </div>
     </section>
 
-    <section id="resultModal" class="modal hidden" aria-label="Výsledek">
-      <div class="modal-card result-card">
+    <section id="accusationModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Volba pachatele">
+      <div class="accusation-card">
+        <button class="modal-close accusation-close" type="button" aria-label="Zavřít">×</button>
+        <p class="overline">Konečné obvinění</p>
+        <h2>Na koho to celé ukazuje?</h2>
+        <p>Vyber jednu osobu. Pokud se zmrvíš, zjistíš to až teď a ukážeme ti cestu k řešení.</p>
+        <div id="suspectGrid" class="suspect-grid"></div>
+      </div>
+    </section>
+
+    <section id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Výsledek případu">
+      <div class="result-card">
         <div id="resultIcon" class="result-icon"></div>
-        <p id="resultKicker" class="eyebrow"></p>
+        <p id="resultOverline" class="overline"></p>
         <h2 id="resultTitle"></h2>
         <p id="resultText"></p>
-        <div id="solution" class="solution hidden"></div>
-        <button id="restartButton" class="primary-button" type="button">Hraji znovu</button>
+        <div id="solution" class="solution"></div>
+        <button id="restartButton" class="done-button" type="button">Hraji znovu <b>↻</b></button>
       </div>
     </section>
   </main>

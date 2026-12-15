@@ -1,234 +1,188 @@
-const suspects = {
-  blanka: { name: "Blanka Těšínská", role: "Vyšetřující případu", className: "char-blanka" },
-  eliska: { name: "Eliška Hybnerová", role: "Dcera Blanky", className: "char-eliska" },
-  dominik: { name: "Dominik Hybner", role: "Manžel Elišky", className: "char-dominik" },
-  elisabeth: { name: "Elisabeth Hybnerová", role: "Vnučka Blanky · 3 roky", className: "char-elisabeth" },
-  stepan: { name: "Štěpán Těšínský", role: "Syn Blanky", className: "char-stepan" },
-  valca: { name: "Valča Zimová", role: "Přítelkyně Štěpána", className: "char-valca" },
-  jiri: { name: "Jiří Těšínský", role: "Manžel Blanky", className: "char-jiri" }
+const people = {
+  blanka: {name:"Blanka Těšínská",role:"Vyšetřuje případ",initials:"BT",hair:"#171817",skin:"#e6b18f",clothes:"#9b4d43"},
+  eliska: {name:"Eliška Hybnerová",role:"Dcera Blanky",initials:"EH",hair:"#65452f",skin:"#ecc09e",clothes:"#71897b"},
+  dominik: {name:"Dominik Hybner",role:"Manžel Elišky",initials:"DH",hair:"#777b74",skin:"#ddb08f",clothes:"#526c78"},
+  elisabeth: {name:"Elisabeth Hybnerová",role:"Vnučka Blanky · 3 roky",initials:"EH",hair:"#c8ad78",skin:"#efc5a2",clothes:"#c79052"},
+  stepan: {name:"Štěpán Těšínský",role:"Syn Blanky",initials:"ŠT",hair:"#443229",skin:"#e3b695",clothes:"#71617e"},
+  valca: {name:"Valča Zimová",role:"Přítelkyně Štěpána",initials:"VZ",hair:"#dcc16a",skin:"#edc59e",clothes:"#9a7181"},
+  jiri: {name:"Jiří Těšínský",role:"Manžel Blanky",initials:"JT",hair:"#382e27",skin:"#dfb191",clothes:"#50645b"}
+};
+
+const rooms = {
+  kitchen:{number:"01",title:"Kuchyň",kicker:"Přízemí · 16:20",time:"16:20",description:"Plechy jsou prázdné. Začínáme u posledního známého místa.",cast:[["blanka","12%",145,1]]},
+  living:{number:"02",title:"Obývák",kicker:"Přízemí · 16:24",time:"16:24",description:"Valča měla dobrý výhled a Jiří sledoval hokej. Jenže každá vzpomínka zní trochu jinak.",cast:[["valca","22%",138,.88],["jiri","72%",145,.92]]},
+  bedroom:{number:"03",title:"Ložnice",kicker:"Patro · 16:28",time:"16:28",description:"Eliška skládala prádlo. Tady může být poslední přesná chvíle před neštěstím.",cast:[["eliska","70%",150,1]]},
+  smoking:{number:"04",title:"Kuřárna",kicker:"Sklep · 16:31",time:"16:31",description:"Dominik kouřil jen ve sklepní kuřárně. Odtud slyšel kroky i kuchyňské dveře.",cast:[["dominik","22%",150,1]]},
+  office:{number:"05",title:"Pracovna / herna",kicker:"Patro · 16:35",time:"16:35",description:"Štěpánův Xbox byl vypnutý, ale přestávka trvala déle, než připouští.",cast:[["stepan","72%",150,1]]},
+  playroom:{number:"06",title:"Dětský pokoj",kicker:"Patro · 16:38",time:"16:38",description:"Elisabeth viděla víc, než kdy umí popsat. Vždycky začíná: „Já jsem Anýsek.“",cast:[["elisabeth","72%",118,.74]]}
 };
 
 const interviews = {
-  eliska: {
-    opening: "Samozřejmě vám všechno řeknu. Jen doufám, že se z toho nestane rodinná hádka — Vánoce jsou za dveřmi.",
-    topics: [
-      { label: "Kdy cukroví zmizelo?", question: "Kdy jste naposledy viděla všechny plechy pohromadě?", answer: "Kolem 16:05 jsem je položila na kuchyňskou linku, aby vychladly. Blanka šla pro stuhy a já nahoru skládat prádlo. Vrátila jsem se asi v 16:20 a plechy byly prázdné." },
-      { label: "Kdo se pohyboval po domě?", question: "Potkala jste někoho cestou z kuchyně?", answer: "Dominik přišel pro hrnek ještě před půl čtvrtou. Později jsem z ložnice zaslechla dveře od sklepa, ale nepoznala jsem, kdo je otevřel. Jiří tvrdil, že celý čas sledoval zápas." },
-      { label: "Koho podezíráte?", question: "Máte důvod někoho podezírat?", answer: "Valča si všímá každého pohybu a pořád něco fotí. To ale neznamená, že cukroví vzala. Dominik byl v kuchyni dřív, než plechy zmizely, a já sama jsem tam pekla." }
+  eliska:{
+    opening:"Tyhle plechy jsme dali na linku kolem čtvrt, nebo něco po. Já jsem jenom chtěla, aby se všecko před Vánoci uklidilo.",
+    topics:[
+      {label:"Poslední viděné plechy",question:"Kdy jsi naposledy viděla všechny plechy dohromady?",answer:"Když jsem šla nahoru skládat prádlo. Bylo krátce po čtvrt. V kuchyni nebyl nikdo jiný než já a ty plechy."},
+      {label:"Co se stalo v 16:18?",question:"Kde ses zdržela, když se to stalo?",answer:"Byla jsem v ložnici. Pak jsem šla po schodech dolů a potkala Štěpána. Nesl něco pod tričkem a řekl mi, že jde dát do garáže nabíječku."},
+      {label:"Kdo teď vzbuzuje podezření?",question:"Komu bys nevěřila, že seděl na místě?",answer:"Valča stále přecházela mezi kuchyní a obývákem. A Štěpánovi jsem neviděla nabíječku, jen na papíru něco kulatého a kuchyňský ubrousek."}
     ]
   },
-  dominik: {
-    opening: "Jestli se ptáte na kouř, byl jsem ve sklepní kuřárně. V domě nekouřím. A cukroví jsem si nevzal.",
-    topics: [
-      { label: "Váš časový plán", question: "Kdy jste byl v kuřárně a kdy jste odtamtud odešel?", answer: "Sešel jsem dolů krátce po čtvrté a zůstal tam asi deset minut. Když jsem vyšel, bylo něco po 16:15. Cestou jsem na schodech zaslechl kovové cinknutí, jako když někdo posouvá plech." },
-      { label: "Zvuk ze schodů", question: "Viděl jste, kdo ten plech nesl?", answer: "Ne. Byl jsem dole a dveře byly přivřené. Slyšel jsem kroky nahoru, potom zase dolů. Nechtěl jsem se plést do toho, kdo si co bere z kuchyně." },
-      { label: "Koho podezíráte?", question: "Komu podle vás nejvíc vadilo, že se cukroví nesmí ochutnávat?", answer: "Štěpán se pořád ptal, kdy už bude hotovo. Ale když jsem vyšel ze sklepa, seděl u Xboxu. Jiří říkal, že se od televize ani nehnul." }
+  dominik:{
+    opening:"Já kouřím jen ve sklepní kuřárně. Nic jsem si odtamtud nevzal, jen telefon a popelník.",
+    topics:[
+      {label:"Co jsi slyšel?",question:"Jaké zvuky ses zdržel ve sklepě?",answer:"O půl páté jsem slyšel, že někdo několikrát přešel po schodech. Pak bylo krátké cinknutí plechu. Šel jsem nahoru až po něm."},
+      {label:"Kdo šel nahoru?",question:"Viděl jsi ho, než vstoupil do kuchyně?",answer:"Viděl jsem bílou slezinu trička. Myslel jsem, že je to Štěpánův, má ten tmavě modrý hrudník. U kuchyně se zastavil jen na jednu chvíli."},
+      {label:"Kdo je podezřelý?",question:"Kterému z nás bys to dal?",answer:"Štěpán říkal, že celou dobu hraje. Ale slyšel jsem, že hrací zvuky zmizely. Potom se ozval šustot ubrousku a cinkání."}
     ]
   },
-  elisabeth: {
-    opening: "Já jsem Anýsek! Robot je policajt a hlídá pokoj. Ale na cukroví se mě ptejte potichu, panenka už spí.",
-    topics: [
-      { label: "Co jsi slyšela?", question: "Slyšela jsi ten den něco zvláštního?", answer: "Někdo šel dup-dup po schodech. Potom bylo cink! Myslela jsem, že robot veze plech jako sáňky. Já jsem Anýsek, já nic nesnědla." },
-      { label: "Kdo byl v kuchyni?", question: "Vzpomeneš si, koho jsi viděla u kuchyně?", answer: "Děda měl takový kabát. Nebo to byl polštář? Viděla jsem jenom záda. Pak říkal, že hokej už začal, ale v televizi byl ještě někdo, kdo uklízel led." },
-      { label: "Kdo si cukroví zaslouží?", question: "Koho bys pozvala na jeden perníček?", answer: "Babičku! A robota. A dědu, protože fandil. Ale plech jsem neviděla, to byla možná moje deka. Já jsem Anýsek!" }
+  elisabeth:{
+    opening:"Já jsem Anýsek! Já nešla k cukroví. Robot měl prázdnou ruku.",
+    topics:[
+      {label:"Co jsi viděla?",question:"Co jsi viděla kolem kuchyně?",answer:"Viděla jsem Štípečka. Někde nesl velký kulatý domeček a měl modrý žebříček na tričku. Říkala jsem mu, ať je nedá robotovi."},
+      {label:"Co jsi slyšela?",question:"Co se ozvalo, když procházel?",answer:"Cink, cink a potom: „Elisabeth, pojď sem.“ Já jsem šla a on říkal „Anýsek“ jako já. Vzal jednu panenku a utekl do herny."},
+      {label:"Koho vidíš ve hře?",question:"Kdo prohrál panenku a cukroví?",answer:"Štípeček. Ale panenka měla chuť na perníček. Já jsem už spíš Anýsek než zloděj cukroví."}
     ]
   },
-  stepan: {
-    opening: "Jestli jde o cukroví, tak jsem ho nebral. Měl jsem rozehraný zápas a doma jsou důležitější věci než sušenky.",
-    topics: [
-      { label: "Xbox a přestávka", question: "Byl jste opravdu celou dobu v pracovně?", answer: "Hrál jsem. Hra se kolem 16:13 na chvíli odpojila, tak jsem se zvedl pro nabíječku do chodby. V kuchyni jsem se nezastavil. Táta se mě později ptal, jestli se dá přenos v televizi vrátit zpátky." },
-      { label: "Jiřího hokej", question: "Všiml jste si, jestli Jiří sledoval zápas živě?", answer: "Říkal, že viděl gól přesně ve chvíli, kdy padl. Ale já slyšel komentátora stejnou větu dvakrát — jednou z televize a podruhé, když si táta pustil záznam na telefonu." },
-      { label: "Koho podezíráte?", question: "Kdo měl podle vás nejlepší příležitost?", answer: "Eliška se v kuchyni vyzná a mohla plechy uklidit. Jenže by mi přišlo divné, kdyby vzala všechno, včetně perníčků. Já jsem měl sluchátka, takže nevím, kdo chodil kolem." }
+  stepan:{
+    opening:"Hrál jsem Xbox. Celou dobu jsem seděl v pracovně. Nabíječku jsem opravdu bral, ale do kuchyně jsem nesel nic.",
+    topics:[
+      {label:"Xboxový záznam",question:"Můžeš potvrdit, že se během hry nic nestalo?",answer:"Měl jsem pauzu asi minutu a půl. Hra se odpojila, takže jsem šel do chodby pro nabíječku. Když jsem se vrátil, pokračoval jsem."},
+      {label:"Co víš o plechách?",question:"Viděl jsi, kam se plechy pohnuly?",answer:"Ne. Eliška mi řekla, že je má na lince. Valča fotila kuchyň. Jiří seděl u hokeje a Dominik byl dole."},
+      {label:"Co jsi dělal po pauze?",question:"Co se ozvalo po 16:18?",answer:"Pustil jsem multiplayer. Když jsem došel k monitoru, slyšel jsem Elisabeth. Přinesl jsem ji panenku z herny, ale cukroví jsem nebral."}
     ]
   },
-  valca: {
-    opening: "Já si všímám věcí, to je pravda. Ale všimnout si něčeho a vědět, co to znamená, jsou dvě různé věci.",
-    topics: [
-      { label: "Fotka z obýváku", question: "Proč jste fotila cukroví?", answer: "Chtěla jsem poslat Elišce fotku hezky srovnaných plechů. Bylo to krátce po čtvrté. V pozadí je vidět televize, ale všimla jsem si toho až později." },
-      { label: "Co bylo v televizi?", question: "Co jste si na fotce všimla?", answer: "Na obrazovce je malá značka opakování. Ne živý přenos. Jiří pak tvrdil, že viděl gól přesně v okamžiku, kdy padl. To mi časově nesedělo, ale třeba se jen spletl." },
-      { label: "Koho podezíráte?", question: "Koho jste viděla poblíž kuchyně?", answer: "Kolem 16:12 se Jiří zvedl od televize. Když jsem se podívala znovu, už seděl zpátky. Dominik přišel ze sklepa později a Štěpán byl většinu času u Xboxu." }
+  valca:{
+    opening:"Já si všímám detailů, takže mi celé rodinné vyprávění připadá zvláštní. Ale já seděla v obýváku.",
+    topics:[
+      {label:"Tvůj pohled z gauče",question:"Co jsi viděla z obýváku?",answer:"Viděla jsem kuchyňské dveře a časem i někoho, kdo šel po schodech nahoru. Tvář jsem neviděla. Štěpán měl modré tričko, stejné jako ten, kdo prošel."},
+      {label:"Tvá fotka",question:"Kdy jsi udělala fotku plechů?",answer:"Ve 16:16 jsem fotila plechy. Byly ještě celé. Na stole byl taky ubrousek s modrým okrajem. Štěpán říkal, že ho mám vzít do garáže."},
+      {label:"Koho podezíráš?",question:"Na koho ukazuje tvá paměť?",answer:"Eliška byla nahoře a pak dole. Štěpán chodil po herně. Jiří zvedl ramena, jako by něco skrýval. Já ale tvrdím jen to, co jsem viděla."}
     ]
   },
-  jiri: {
-    opening: "Všichni se tváří, jako bych měl plán na loupež. Já jsem koukal na hokej. Aspoň myslím, že jsem koukal.",
-    topics: [
-      { label: "Kde jste byl?", question: "Můžete popsat, co jste dělal od čtyř do půl páté?", answer: "Většinou jsem seděl v obýváku. Na chvíli jsem šel do sklepa pro prodlužovačku, protože mi zhasla lampa. Dlouho jsem tam nebyl. Do kuchyně jsem nešel." },
-      { label: "Hokejový přenos", question: "Říkal jste, že jste viděl gól živě. Jste si tím jistý?", answer: "Viděl jsem gól a slyšel komentátora. Jestli to bylo živě, nebo opakování, to už nevím. Valča má pořád telefon v ruce, možná si všimla víc než já." },
-      { label: "Koho podezíráte?", question: "Kdo mohl cukroví vzít?", answer: "Dominik chodil do sklepa a Štěpán měl pauzu ve hře. Já jsem se vrátil k televizi ještě předtím, než Blanka přišla. Plechy už byly prázdné — to jsem poznal podle toho, jak Eliška mluvila." }
+  jiri:{
+    opening:"Ať si každý myslí, co chce, já většinu odpoledne seděl u hokeje a zvedl jsem se jen na krátké chvíle.",
+    topics:[
+      {label:"Tvůj pohyb",question:"Vzpomeneš si, kdy jsi byl pryč?",answer:"Přerušil jsem zápas asi po čtvrt na pět. Šel jsem pro světlo a zastavil se u kuchyně, ale nic jsem si nebral. Štěpán tehdy rychlešel z herny."},
+      {label:"Co se dělo v herně?",question:"Viděl jsi Štěpána u Xboxu?",answer:"Jo, jen na moment. Controller měl v ruce, ale obrazovka byla v pauze. Pak jsem šel zpátky a slyšel jsem, že se vrátil do kuchyně."},
+      {label:"Kdo podle tebe zradil čas?",question:"Komu nesedí tvá a jeho vlastní vzpomínka?",answer:"Štěpánovi. Tvrdí, že šel jen pro nabíječku, ale Eliška ho viděla odcházet od kuchyně. A Dominic slyšel cinkání plechu přesně ve stejné minutě."}
     ]
   }
 };
 
-const roomConfig = {
-  kitchen: { kicker:"PŘÍZEMÍ · 16:20", title:"Kuchyň", wall:"#d5d4bd", floor:"#b99c76", description:"Linecké, perníčky i vanilkové rohlíčky zmizely. Vysvětlení hledej v tom, co si rodina pamatuje." },
-  living: { kicker:"PŘÍZEMÍ · 16:24", title:"Obývák", wall:"#d8cbb1", floor:"#b18b67", description:"Valča a Jiří byli nejblíž kuchyni. Každý ale popisuje odpoledne jinak." },
-  bedroom: { kicker:"PRVNÍ PATRO · 16:28", title:"Ložnice", wall:"#d3d4c3", floor:"#b99a72", description:"Eliška skládala prádlo. Dveře od sklepa jsou odsud slyšet." },
-  smoking: { kicker:"SUTERÉN · 16:31", title:"Kuřárna", wall:"#9eac9d", floor:"#897d69", description:"Kouřit se smí jen tady. Dominik mohl slyšet, kdo chodil po schodech." },
-  office: { kicker:"PRVNÍ PATRO · 16:35", title:"Pracovna", wall:"#c1cbb9", floor:"#ae906d", description:"Štěpánův Xbox měl krátkou pauzu. Byla to náhoda, nebo příležitost?" },
-  playroom: { kicker:"PRVNÍ PATRO · 16:38", title:"Dětský pokoj", wall:"#e2cdb0", floor:"#b99068", description:"Elisabeth si hraje na Anýska. Z jejího vyprávění možná vypadne nečekaný detail." }
+const roomArt = {
+  kitchen:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#d7dacb"/><rect y="470" width="1200" height="230" fill="#b79a78"/>
+    <rect x="330" y="70" width="270" height="240" rx="8" fill="#efe9d7"/><rect x="348" y="88" width="234" height="204" fill="#acc0b8"/><path d="M465 88v204M348 190h234" stroke="#ede5d0" stroke-width="12"/>
+    <rect x="0" y="315" width="1200" height="145" fill="#b4ac91"/><rect x="74" y="337" width="270" height="24" fill="#d7c69a"/>
+    <rect x="420" y="350" width="410" height="250" rx="12" fill="#eee3ca"/><rect x="438" y="370" width="374" height="210" fill="#dccda9"/>
+    <rect x="900" y="340" width="210" height="260" rx="8" fill="#ad8a62"/><path d="M920 430h170M920 520h170" stroke="#7d6044" stroke-width="9"/>
+    <g fill="#d1a05f"><circle cx="495" cy="472" r="48"/><circle cx="610" cy="472" r="48"/><circle cx="725" cy="472" r="48"/></g><g fill="#fff8e6"><circle cx="495" cy="472" r="31"/><circle cx="610" cy="472" r="31"/><circle cx="725" cy="472" r="31"/></g>
+  </svg>`,
+  living:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#d8cab2"/><rect y="470" width="1200" height="230" fill="#b28a66"/>
+    <rect x="120" y="80" width="250" height="210" rx="8" fill="#ede5d2"/><rect x="138" y="98" width="214" height="174" fill="#adc0b9"/><path d="M245 98v174M138 185h214" stroke="#ede5d2" stroke-width="10"/>
+    <rect x="170" y="400" width="470" height="170" rx="40" fill="#7e9d8c"/><rect x="230" y="378" width="350" height="76" rx="30" fill="#94ac9c"/>
+    <rect x="780" y="280" width="240" height="160" rx="8" fill="#4a5a54"/><rect x="798" y="298" width="204" height="124" fill="#729087"/>
+    <rect x="875" y="440" width="50" height="150" fill="#866947"/><ellipse cx="900" cy="590" rx="100" ry="18" fill="#7c6147"/>
+  </svg>`,
+  bedroom:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#cfd1bd"/><rect y="470" width="1200" height="230" fill="#af9673"/>
+    <rect x="430" y="70" width="260" height="220" rx="8" fill="#efe6d2"/><rect x="448" y="88" width="224" height="184" fill="#a7bcba"/><path d="M560 88v184M448 180h224" stroke="#ede4cd" stroke-width="11"/>
+    <rect x="90" y="390" width="350" height="180" rx="12" fill="#a78b69"/><rect x="120" y="370" width="290" height="90" rx="8" fill="#f0e9d5"/>
+    <path d="M670 410q0-50 50-50h310q50 0 50 50v190H670Z" fill="#859b82"/><rect x="700" y="390" width="350" height="70" rx="30" fill="#f1ead7"/>
+    <rect x="880" y="120" width="160" height="12" fill="#80694e"/><path d="M910 120V75h35v45m20 0V60h40v60" fill="#78917d"/>
+  </svg>`,
+  smoking:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#4d6658"/><rect y="470" width="1200" height="230" fill="#806e5e"/>
+    <rect x="100" y="110" width="230" height="12" fill="#735840"/><path d="M130 110V68h45v42m20 0V48h52v62m20 0V75h38v35" fill="#9c8764"/>
+    <rect x="780" y="120" width="280" height="160" rx="8" fill="#31443c"/><rect x="798" y="138" width="244" height="124" fill="#6e887a"/>
+    <rect x="330" y="380" width="480" height="160" rx="30" fill="#3f6051"/><rect x="370" y="360" width="400" height="70" rx="24" fill="#607966"/>
+    <ellipse cx="910" cy="515" rx="130" ry="22" fill="#9b7c63"/><rect x="825" y="310" width="170" height="205" rx="10" fill="#9b7a58"/>
+  </svg>`,
+  office:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#bac4ae"/><rect y="470" width="1200" height="230" fill="#a88863"/>
+    <rect x="760" y="70" width="260" height="220" rx="8" fill="#eee5d0"/><rect x="778" y="88" width="224" height="184" fill="#9fb6b0"/><path d="M890 88v184M778 180h224" stroke="#ede5d0" stroke-width="11"/>
+    <rect x="330" y="390" width="470" height="38" fill="#806044"/><rect x="365" y="428" width="400" height="145" fill="#9c7957"/>
+    <rect x="485" y="245" width="230" height="150" rx="8" fill="#303d38"/><rect x="502" y="262" width="196" height="116" fill="#5e7a6e"/>
+    <rect x="520" y="430" width="160" height="90" rx="12" fill="#38443f"/><circle cx="600" cy="475" r="23" fill="#96a796"/>
+    <rect x="104" y="118" width="210" height="12" fill="#80644c"/><rect x="104" y="240" width="210" height="12" fill="#80644c"/>
+  </svg>`,
+  playroom:`<svg class="scene-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="700" fill="#e1ceb2"/><rect y="470" width="1200" height="230" fill="#b18e68"/>
+    <rect x="420" y="70" width="250" height="210" rx="8" fill="#efe6d2"/><rect x="438" y="88" width="214" height="174" fill="#adc0b9"/><path d="M545 88v174M438 175h214" stroke="#ede5d0" stroke-width="11"/>
+    <circle cx="230" cy="400" r="75" fill="#789887"/><rect x="180" y="460" width="100" height="125" rx="24" fill="#6e907d"/><circle cx="205" cy="390" r="7" fill="#34433c"/><circle cx="255" cy="390" r="7" fill="#34443c"/>
+    <path d="M350 430l150-190l150 190Z" fill="#c58270"/><path d="M500 240v190" stroke="#8c6950" stroke-width="8"/>
+    <rect x="780" y="430" width="260" height="150" rx="14" fill="#b28b5c"/><circle cx="915" cy="400" r="65" fill="#d5b07b"/><path d="M860 390q55-75 110 0" fill="#c79052"/>
+  </svg>`
 };
 
-let interviewed = new Set();
-const askedTopics = Object.fromEntries(
-  Object.keys(interviews).map(id => [id, new Set()])
-);
-const dialogueHistory = Object.fromEntries(
-  Object.keys(interviews).map(id => [id, []])
-);
 let currentRoom = "kitchen";
-let currentInterview = null;
+let currentPerson = null;
+const interviewed = new Set();
+const chosenTopics = Object.fromEntries(Object.keys(interviews).map(id => [id, new Set()]));
 
-const characterArt = {
-  blanka: { skin:"#e8b99a", hair:"#171816", clothes:"#a94f48", back:'<path d="M39 73Q25 32 42 12Q69-7 96 14Q117 37 101 76L106 145Q92 162 82 143L82 82Q68 69 51 84L48 145Q35 161 25 144Z"/>', front:'<path d="M36 50Q39 8 68 8Q98 8 101 48Q85 35 75 37Q53 33 37 57Z"/><path d="M37 45L27 113Q29 127 43 132L49 61Z"/><path d="M100 44L108 111Q105 126 92 132L86 59Z"/>' },
-  eliska: { skin:"#edc09f", hair:"#684832", clothes:"#718b79", back:'<path d="M38 71Q25 34 40 11Q69-9 97 14Q116 40 101 77L105 148Q92 160 83 144L82 83Q69 68 51 83L49 145Q36 160 25 147Z"/>', front:'<path d="M37 50Q39 9 69 9Q99 9 101 49Q84 34 70 38Q52 36 37 55Z"/>' },
-  dominik: { skin:"#e4b899", hair:"#a59a89", clothes:"#536c7a", back:'<path d="M41 43Q43 28 54 24L59 32Q48 39 47 58L43 70L37 64ZM95 43Q93 28 82 24L77 32Q88 39 89 58L93 70L99 64Z"/>', front:"" },
-  elisabeth: { skin:"#f0c4a4", hair:"#c7ad77", clothes:"#d09b59", back:'<path d="M42 72Q30 43 41 23Q54 4 72 13Q96 14 99 43L93 78Q82 86 79 70Q67 60 54 74L49 86Q39 85 34 76Z"/><g fill="none" stroke="#c7ad77" stroke-width="9" stroke-linecap="round"><path d="M42 39Q31 27 41 20Q50 15 55 27"/><path d="M54 23Q47 11 60 8Q72 6 73 21"/><path d="M72 20Q77 7 89 14Q99 22 89 32"/><path d="M37 49Q23 43 27 56Q30 67 41 61"/><path d="M96 45Q109 42 107 55Q105 65 94 61"/></g>', front:'<path d="M41 47Q42 18 68 17Q91 18 96 45Q81 35 69 39Q53 36 41 51Z"/>' },
-  stepan: { skin:"#e9bb9a", hair:"#493527", clothes:"#716581", back:'<path d="M39 67Q34 32 50 20Q68 9 87 22Q102 35 97 67L89 78L86 54Q69 47 50 55L46 78Z"/>', front:'<path d="M39 48Q41 16 68 17Q94 17 99 45L88 41L80 30L68 42L57 29L48 43Z"/>' },
-  valca: { skin:"#f0c4a4", hair:"#d6b75f", clothes:"#9a7181", back:'<path d="M36 73Q22 35 38 11Q67-10 97 13Q117 40 101 78L111 160Q97 171 86 151L82 82Q69 68 51 83L49 151Q34 169 22 157Z"/>', front:'<path d="M37 50Q38 9 69 9Q99 9 101 49Q84 34 70 38Q51 35 37 56Z"/><path d="M38 47L29 111Q31 127 45 130L49 60Z"/><path d="M100 47L108 111Q106 127 93 131L87 58Z"/>' },
-  jiri: { skin:"#e7b99a", hair:"#352a23", clothes:"#53645b", back:'<path d="M39 68Q34 34 51 22Q68 11 87 23Q101 35 98 68L90 78L87 54Q69 46 49 56L46 78Z"/>', front:'<path d="M39 49L45 26L56 35L61 13L72 30L83 10L87 31L101 20L97 49Q82 39 68 40Q52 37 39 53Z"/>' }
-};
-
-const outfits = {
-  blanka:"#a94f48", eliska:"#718b79", dominik:"#536c7a",
-  elisabeth:"#d09b59", stepan:"#716581", valca:"#9a7181", jiri:"#53645b"
-};
-
-function character(id, name, left, scale = 1, hasBeenInterviewed = false, interactive = false) {
-  const art = characterArt[id];
-  return `<div class="character char-${id}${hasBeenInterviewed ? " interviewed" : ""}" role="${interactive ? "button" : "img"}" tabindex="${interactive ? "0" : "-1"}" aria-label="${interactive ? `Vyslechnout: ${name}` : name}" ${interactive ? `data-suspect="${id}"` : ""} style="--person-left:${left};--person-scale:${scale}">
-    <svg viewBox="0 0 140 240" aria-hidden="true" focusable="false">
-      <ellipse cx="70" cy="231" rx="37" ry="6" fill="#423a31" opacity=".16"/>
-      <g fill="${art.hair}">${art.back}</g>
-        <path d="M57 79L56 105Q70 115 84 105L83 79Z" fill="${art.skin}"/>
-        <path d="M48 94Q36 96 30 109L19 162Q18 170 26 173L40 176L47 132L45 165Q70 177 95 165L93 132L101 176L115 173Q123 170 121 162L110 109Q104 96 92 94L83 88L70 102L57 88Z" fill="${art.clothes}"/>
-      <path d="M55 91L70 104L85 91" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M24 166Q19 170 22 177Q28 182 38 176L41 169ZM116 166Q121 170 118 177Q112 182 102 176L99 169Z" fill="${art.skin}"/>
-      <path d="M46 162Q70 170 94 162L92 216Q82 221 70 217Q58 221 48 216Z" fill="#4a4c49"/>
-      <path d="M49 212L48 226Q48 231 55 231H67Q70 228 67 224L66 215ZM74 215L73 224Q70 228 74 231H87Q94 231 92 226L90 212Z" fill="#393c39"/>
-      <ellipse cx="70" cy="52" rx="30" ry="37" fill="${art.skin}"/>
-      <path d="M42 55Q43 35 54 28Q67 19 83 28Q96 36 98 55L91 49Q81 42 70 44Q54 43 42 58Z" fill="rgba(94,59,45,.11)"/>
-      <path d="M54 56h6M80 56h6" stroke="#463b35" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M70 61L67 72Q70 75 74 72" fill="none" stroke="#c28e75" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M62 81Q70 86 78 81" fill="none" stroke="#9e6159" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="41" cy="61" r="4" fill="${art.skin}"/><circle cx="99" cy="61" r="4" fill="${art.skin}"/>
-      <g fill="${art.hair}">${art.front}</g>
-      <path d="M35 116Q40 124 44 129M105 116Q100 124 96 129" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+function character(id, interactive = true) {
+  const p = people[id];
+  return `<div class="person${interviewed.has(id) ? " done" : ""}" role="${interactive ? "button" : "img"}" tabindex="${interactive ? "0" : "-1"}" aria-label="${interactive ? `Promluvit s ${p.name}` : p.name}" ${interactive ? `data-person="${id}"` : ""}>
+    <svg viewBox="0 0 140 240" aria-hidden="true">
+      <ellipse cx="70" cy="231" rx="38" ry="7" fill="#3f443e" opacity=".15"/>
+      <path d="M42 78Q24 43 41 17Q68-8 100 18Q116 44 98 79L104 156Q92 168 82 151L82 92Q70 82 58 92L58 152Q45 168 34 155Z" fill="${p.hair}"/>
+      <path d="M56 79L56 105Q70 115 84 105L84 79Z" fill="${p.skin}"/>
+      <path d="M44 94Q28 99 22 115L17 164Q20 173 31 171L43 178L48 132L58 94Z" fill="${p.clothes}"/>
+      <path d="M96 94Q112 99 118 115L123 164Q120 173 109 171L97 178L92 132L82 94Z" fill="${p.clothes}"/>
+      <path d="M48 95Q70 112 92 95L94 160Q70 171 46 160Z" fill="${p.clothes}"/>
+      <ellipse cx="70" cy="52" rx="30" ry="37" fill="${p.skin}"/>
+      <path d="M42 49Q42 24 68 20Q96 22 99 50Q83 39 70 42Q53 40 42 56Z" fill="${p.hair}"/>
+      <circle cx="58" cy="57" r="3" fill="#51463f"/><circle cx="82" cy="57" r="3" fill="#51463f"/>
+      <path d="M62 82Q70 87 78 82" fill="none" stroke="#9e6558" stroke-width="2" stroke-linecap="round"/>
+      <path d="M47 154Q70 166 93 154L91 218H49Z" fill="#4b504c"/>
+      <path d="M50 212L48 229H68L70 215ZM72 215L74 229H94L90 212Z" fill="#343936"/>
     </svg>
-    <span class="figure-label">${name}</span>
+    ${interactive ? `<span class="person-name">${p.name}</span>` : ""}
   </div>`;
 }
 
-function startStory() {
-  document.getElementById("enterHouse").addEventListener("click", () => {
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("game").classList.remove("hidden");
+function renderNav() {
+  const nav = document.getElementById("roomNav");
+  nav.innerHTML = "";
+  Object.entries(rooms).forEach(([id, room]) => {
+    const isDone = room.cast.every(([person]) => person === "blanka" || interviewed.has(person));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `room-button${id === currentRoom ? " active" : ""}${isDone ? " done" : ""}`;
+    button.dataset.room = id;
+    button.innerHTML = `<b>${room.number}</b><span>${room.title}</span><i></i>`;
+    button.addEventListener("click", () => renderRoom(id));
+    nav.appendChild(button);
   });
 }
 
-const roomArtwork = {
-  kitchen: `
-    <rect x="0" y="0" width="1200" height="700" fill="#d9d7c6"/>
-    <rect x="0" y="0" width="1200" height="470" fill="url(#wallWash)"/>
-    <rect x="0" y="470" width="1200" height="230" fill="url(#floorBoards)"/>
-    <rect x="0" y="456" width="1200" height="18" fill="#f3ead7"/>
-    <rect x="340" y="68" width="250" height="225" rx="7" fill="#efe6d3"/><rect x="356" y="84" width="218" height="193" fill="url(#winterWindow)"/>
-    <path d="M465 84v193M356 181h218" stroke="#f3ead7" stroke-width="13"/>
-    <path d="M0 337H1200v121H0Z" fill="#c6baa0"/><path d="M0 337H1200v20H0Z" fill="#f2ead8"/>
-    <path d="M102 308h250v13H102z" fill="#906c4d"/><path d="M125 308v-53h46v53m18 0v-68h48v68m20 0v-47h51v47" fill="#78917c"/>
-    <path d="M83 365h170v-41h-170Z" rx="7" fill="#e9ddc3"/><path d="M87 364h163" stroke="#aa8a5e" stroke-width="6"/>
-    <path d="M311 494h402v124H311z" rx="10" fill="#f4ead7" stroke="#bcae91" stroke-width="14"/><path d="M354 498v120m322-120v120" stroke="#bcae91" stroke-width="12"/>
-    <rect x="435" y="470" width="155" height="24" rx="4" fill="#828781" stroke="#f2eee4" stroke-width="6"/><rect x="603" y="475" width="104" height="20" rx="4" fill="#a2a29a" stroke="#f2eee4" stroke-width="5"/>
-    <path d="M780 480h130v135H780z" fill="#d1bea0"/><path d="M795 503h100" stroke="#a88a64" stroke-width="7"/>
-    <path d="M926 475v-65h140v65" fill="#b5a080"/><path d="M945 410v-30h102v30" fill="#ede5d3"/>
-    <path d="M970 530h72v-42h-72z" fill="#9e7954"/><path d="M979 530v48m54-48v48" stroke="#805d40" stroke-width="8"/>
-    <path d="M858 602q30-22 60 0m-25 16q27-21 52 0" fill="none" stroke="#8b583e" stroke-width="5" stroke-linecap="round"/>`,
-  living: `
-    <rect width="1200" height="700" fill="#d8cbb1"/><rect width="1200" height="470" fill="url(#wallWash)"/><rect y="470" width="1200" height="230" fill="url(#floorBoards)"/><rect y="456" width="1200" height="18" fill="#f3ead7"/>
-    <rect x="150" y="65" width="235" height="205" rx="6" fill="#efe6d3"/><rect x="166" y="81" width="203" height="173" fill="url(#winterWindow)"/><path d="M267 81v173m-101-85h203" stroke="#f2e8d5" stroke-width="11"/>
-    <path d="M70 312h260v-13H70z" fill="#906c4d"/><path d="M93 300v-55h47v55m15 0v-74h46v74m18 0v-49h72v49" fill="#82917b"/>
-    <ellipse cx="496" cy="606" rx="360" ry="70" fill="#b97865" opacity=".85"/><ellipse cx="496" cy="606" rx="315" ry="48" fill="none" stroke="#e4b9a2" stroke-width="7"/>
-    <path d="M142 417q0-61 61-61h338q62 0 62 61v122H142Z" fill="#80998a"/><path d="M171 398q0-35 42-35h318q42 0 42 35v53H171Z" fill="#92a99a"/><path d="M309 365v166" stroke="#708979" stroke-width="7"/>
-    <path d="M666 477h216v-44H666z" fill="#9d7551"/><path d="M692 477v70m166-70v70" stroke="#79593e" stroke-width="12"/>
-    <path d="M946 270h170v278H946z" fill="#987354" stroke="#795b40" stroke-width="10"/><path d="M1031 277v265m-72-133h144" stroke="#795b40" stroke-width="8"/>
-    <rect x="968" y="194" width="126" height="73" rx="5" fill="#293a37" stroke="#725b45" stroke-width="9"/><rect x="982" y="207" width="98" height="47" fill="#738a80"/>
-    <rect x="730" y="440" width="27" height="45" rx="6" fill="#303c38" transform="rotate(13 730 440)"/><rect x="736" y="446" width="15" height="29" rx="3" fill="#b8c5ac" transform="rotate(13 736 446)"/>`,
-  bedroom: `
-    <rect width="1200" height="700" fill="#d3d4c3"/><rect width="1200" height="470" fill="url(#wallWash)"/><rect y="470" width="1200" height="230" fill="url(#floorBoards)"/><rect y="456" width="1200" height="18" fill="#f3ead7"/>
-    <rect x="467" y="58" width="230" height="198" rx="6" fill="#efe6d3"/><rect x="483" y="74" width="198" height="166" fill="url(#winterWindow)"/><path d="M582 74v166m-99-81h198" stroke="#f3ead7" stroke-width="10"/>
-    <path d="M120 405h285v139H120z" fill="#9a7452" stroke="#7b5b40" stroke-width="10"/><path d="M145 419h235v39H145z" fill="#b08963"/><path d="M145 482h235v43H145z" fill="#8a6547"/>
-    <rect x="170" y="191" width="164" height="177" rx="9" fill="#a99b81" stroke="#eee5d3" stroke-width="12"/><rect x="183" y="204" width="138" height="151" rx="5" fill="#b8c4b8"/>
-    <path d="M519 444q0-43 50-43h444q48 0 48 43v160H519Z" fill="#899b84"/><path d="M547 433q0-45 47-45h390q46 0 46 45v53H547Z" fill="#f0e9d8"/><path d="M560 492h466v20H560z" fill="#d6d1bf"/>
-    <path d="M694 205h21v187h-21z" fill="#75664f"/><path d="M655 205q50-86 101 0Z" fill="#e6d49b"/><ellipse cx="704" cy="201" rx="54" ry="12" fill="#f0dda0" opacity=".35"/>
-    <rect x="872" y="138" width="190" height="11" fill="#906c4d"/><path d="M904 138v-44h28v44m15 0V82h34v56m16 0V99h40v39" fill="#82917b"/>`,
-  smoking: `
-    <rect width="1200" height="700" fill="#52695c"/><rect width="1200" height="470" fill="url(#wallWash)"/><rect y="470" width="1200" height="230" fill="url(#floorBoards)"/><rect y="456" width="1200" height="18" fill="#c9c4b1"/>
-    <rect x="111" y="81" width="250" height="12" fill="#785b43"/><path d="M143 81V39h49v42m20 0V26h46v55m20 0V43h45v38" fill="#b69a68"/>
-    <rect x="820" y="126" width="220" height="12" fill="#785b43"/><path d="M846 126V67h50v59m18 0V55h48v71m17 0V81h42v45" fill="#91a18c"/>
-    <ellipse cx="586" cy="607" rx="350" ry="66" fill="#8a6654"/><ellipse cx="586" cy="607" rx="303" ry="46" fill="none" stroke="#b99276" stroke-width="7"/>
-    <path d="M149 420q0-55 54-55h358q54 0 54 55v113H149Z" fill="#486757"/><path d="M179 399q0-32 40-32h318q39 0 39 32v48H179Z" fill="#5f806c"/>
-    <path d="M705 402h186v-13H705z" fill="#896344"/><path d="M724 402v142m145-142v142" stroke="#735239" stroke-width="11"/>
-    <ellipse cx="802" cy="390" rx="42" ry="12" fill="#bcc0b5"/><path d="M783 384h43" stroke="#888e85" stroke-width="4"/><path d="M900 340q28-29 0-54q-20-19 0-39" fill="none" stroke="#d4d7ca" stroke-width="7" opacity=".38"/>
-    <rect x="650" y="115" width="226" height="144" rx="8" fill="#34413a" stroke="#80644a" stroke-width="10"/><rect x="664" y="129" width="198" height="116" rx="3" fill="#839d90"/><path d="M670 204q43-36 83 0t81 0" fill="none" stroke="#e8e5d7" stroke-width="6"/><path d="M669 224h190" stroke="#e8e5d7" stroke-width="5"/><text x="684" y="156" fill="#fff4d8" font-size="17" font-family="Arial" font-weight="700">NHL · LIVE</text>
-    <path d="M1015 448h131v-18h-131zM1042 430v-58h77v58m-49-58v-35h50v35" fill="#aa8965" stroke="#806449" stroke-width="7"/>`,
-  office: `
-    <rect width="1200" height="700" fill="#c4cbb9"/><rect width="1200" height="470" fill="url(#wallWash)"/><rect y="470" width="1200" height="230" fill="url(#floorBoards)"/><rect y="456" width="1200" height="18" fill="#f3ead7"/>
-    <rect x="765" y="61" width="230" height="191" rx="6" fill="#efe6d3"/><rect x="781" y="77" width="198" height="159" fill="url(#winterWindow)"/><path d="M880 77v159m-99-78h198" stroke="#f2e8d5" stroke-width="10"/>
-    <rect x="103" y="127" width="225" height="12" fill="#8c6949"/><rect x="103" y="220" width="225" height="12" fill="#8c6949"/><rect x="103" y="313" width="225" height="12" fill="#8c6949"/>
-    <path d="M126 127V55h30v72m15 0V76h31v51m18 0V48h39v79" fill="#738b7c"/><path d="M126 220v-66h37v66m17 0v-48h35v48m18 0v-81h37v81" fill="#a8755a"/>
-    <path d="M390 431h442v40H390z" fill="#8d6949"/><path d="M427 471v147m365-147v147" stroke="#76563d" stroke-width="16"/>
-    <rect x="506" y="285" width="205" height="143" rx="9" fill="#303c38" stroke="#745c43" stroke-width="11"/><rect x="522" y="301" width="173" height="111" rx="4" fill="#526c60"/><path d="M542 385h135" stroke="#e3c782" stroke-width="5"/>
-    <rect x="852" y="398" width="56" height="93" rx="8" fill="#29332f"/><rect x="859" y="407" width="42" height="68" rx="3" fill="#8ba08e"/>`,
-  playroom: `
-    <rect width="1200" height="700" fill="#e0cdb3"/><rect width="1200" height="470" fill="url(#wallWash)"/><rect y="470" width="1200" height="230" fill="url(#floorBoards)"/><rect y="456" width="1200" height="18" fill="#f3ead7"/>
-    <rect x="433" y="58" width="220" height="186" rx="6" fill="#efe6d3"/><rect x="449" y="74" width="188" height="154" fill="url(#winterWindow)"/><path d="M543 74v154m-94-76h188" stroke="#f2e8d5" stroke-width="10"/>
-    <path d="M115 425h238v151H115z" rx="12" fill="#d0a45f"/><path d="M140 425q0-54 44-54q40 0 44 54m16 0q0-72 48-72q48 0 48 72" fill="#8ba092"/>
-    <path d="M358 449L508 244L658 449Z" fill="#c27f6c"/><path d="M508 244L658 449H508Z" fill="#e5d2ab"/><path d="M508 244v205" stroke="#87664b" stroke-width="7"/>
-    <path d="M429 476h242v132H429z" rx="15" fill="#b4815c"/><path d="M455 463q18-38 46 0q25-35 51 0q22-34 47 0q22-30 47 0" fill="#d5bc83"/>
-    <g transform="translate(-300 0)"><circle cx="778" cy="398" r="40" fill="#7f9b88"/><rect x="753" y="429" width="50" height="52" rx="13" fill="#6c8877"/><path d="M759 397h8m21 0h8" stroke="#38463f" stroke-width="5" stroke-linecap="round"/><path d="M810 469l31 23m-75-22l-30 24" stroke="#6c8877" stroke-width="11" stroke-linecap="round"/></g>`
-};
+function renderRoom(id) {
+  currentRoom = id;
+  const room = rooms[id];
+  document.getElementById("roomTitle").textContent = room.title;
+  document.getElementById("roomKicker").textContent = room.kicker;
+  document.getElementById("roomTime").textContent = room.time;
+  document.getElementById("caseHint").textContent = room.description;
 
-const roomCast = {
-  kitchen: [["blanka","8%",1]],
-  living: [["valca","14%",.9],["jiri","74%",.9]],
-  bedroom: [["eliska","80%",1]],
-  smoking: [["dominik","15%",1]],
-  office: [["stepan","78%",1]],
-  playroom: [["elisabeth","75%",.76]]
-};
+  const remaining = room.cast.filter(([person]) => person !== "blanka" && !interviewed.has(person)).length;
+  document.getElementById("roomStatus").textContent =
+    remaining ? `${remaining} k vyslechnutí` : "Rozhovor hotový";
 
-function sceneMarkup(room) {
-  const cast = roomCast[room].map(([id,left,scale]) =>
-    character(id, suspects[id].name, left, scale, interviewed.has(id), id !== "blanka")
-  ).join("");
-  return `<div class="scene scene-${room}">
-    <svg class="room-illustration" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="wallWash" x2="0" y2="1"><stop stop-color="#f0eadb"/><stop offset="1" stop-color="${roomConfig[room].wall}"/></linearGradient>
-        <linearGradient id="winterWindow" x2="0" y2="1"><stop stop-color="#9eb7b5"/><stop offset=".58" stop-color="#d5ddd1"/><stop offset="1" stop-color="#f3eee1"/></linearGradient>
-        <pattern id="floorBoards" width="160" height="76" patternUnits="userSpaceOnUse"><rect width="160" height="76" fill="${roomConfig[room].floor}"/><path d="M0 1H160M0 75H160M80 1V75" stroke="#785c42" stroke-opacity=".14" stroke-width="2"/><path d="M4 8H74M85 8H155" stroke="#fff4dd" stroke-opacity=".1" stroke-width="2"/></pattern>
-      </defs>
-      ${roomArtwork[room]}
-    </svg>
-    <div class="cast">${cast}</div>
-  </div>`;
-}
-
-function renderRoom(room) {
-  currentRoom = room;
-  const stage = document.getElementById("room");
-  const config = roomConfig[room];
-  stage.innerHTML = sceneMarkup(room);
-  stage.querySelector(".room-illustration").setAttribute(
-    "preserveAspectRatio",
-    window.matchMedia("(max-width: 650px)").matches ? "none" : "xMidYMid slice"
+  const scene = document.getElementById("scene");
+  scene.innerHTML = `<div class="scene-enter">${roomArt[id]}</div><div class="room-objects"></div>`;
+  scene.querySelector(".scene-enter").insertAdjacentHTML("beforeend",
+    room.cast.map(([person, x, size, scale]) =>
+      `<div style="--x:${x};--size:${size}px;--scale:${scale}">${character(person, person !== "blanka").replace(
+        'class="person',
+        'class="person'
+      )}</div>`
+    ).join("")
   );
-  stage.style.setProperty("--room-wall", config.wall);
-  stage.style.setProperty("--room-floor", config.floor);
 
-  stage.querySelectorAll(".character[data-suspect]").forEach(person => {
-    const open = () => openInterview(person.dataset.suspect);
-    person.addEventListener("click", open);
-    person.addEventListener("keydown", event => {
+  scene.querySelectorAll("[data-person]").forEach(personEl => {
+    const open = () => openInterview(personEl.dataset.person);
+    personEl.addEventListener("click", open);
+    personEl.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         open();
@@ -236,173 +190,137 @@ function renderRoom(room) {
     });
   });
 
-  document.querySelectorAll(".room-button").forEach(btn => btn.classList.toggle("active", btn.dataset.room === room));
-  document.getElementById("roomTitle").textContent = config.title;
-  document.getElementById("roomKicker").textContent = config.kicker;
-  document.getElementById("roomDescription").textContent = config.description;
-  updateRoomStatus(room);
+  renderNav();
+  updateProgress();
 }
 
 function openInterview(id) {
-  currentInterview = id;
+  currentPerson = id;
   renderInterview();
   document.getElementById("interviewModal").classList.remove("hidden");
 }
 
 function renderInterview() {
-  const person = suspects[currentInterview];
-  const interview = interviews[currentInterview];
-  document.getElementById("interviewName").textContent = person.name;
-  document.getElementById("interviewRole").textContent = person.role;
-  document.getElementById("interviewPortrait").innerHTML = character(currentInterview, person.name, "50%", .82);
-  const dialogue = document.getElementById("interviewDialogue");
-  dialogue.replaceChildren();
+  const person = people[currentPerson];
+  const interview = interviews[currentPerson];
+  document.getElementById("personName").textContent = person.name;
+  document.getElementById("personRole").textContent = person.role;
+  document.getElementById("portrait").innerHTML = character(currentPerson, false);
+
+  const log = document.getElementById("conversationLog");
+  log.innerHTML = "";
   const opening = document.createElement("div");
-  opening.className = "answer-bubble";
-  opening.innerHTML = `<small>${person.name.toUpperCase()}</small>`;
-  const openingText = document.createElement("p");
-  openingText.textContent = interview.opening;
-  opening.appendChild(openingText);
-  dialogue.appendChild(opening);
-  dialogueHistory[currentInterview].forEach(({ topic, person }) => {
-    const questionBubble = document.createElement("div");
-    questionBubble.className = "question-bubble";
-    questionBubble.innerHTML = "<small>BLANKA SE PTÁ</small>";
-    const question = document.createElement("p");
-    question.textContent = topic.question;
-    questionBubble.appendChild(question);
-    dialogue.appendChild(questionBubble);
+  opening.className = "speech answer";
+  opening.innerHTML = `<small>${person.name}</small><p>${interview.opening}</p>`;
+  log.appendChild(opening);
 
-    const answerBubble = document.createElement("div");
-    answerBubble.className = "answer-bubble";
-    answerBubble.innerHTML = `<small>${person.name.toUpperCase()} ODPOVÍDÁ</small>`;
-    const answer = document.createElement("p");
-    answer.textContent = topic.answer;
-    answerBubble.appendChild(answer);
-    dialogue.appendChild(answerBubble);
+  chosenTopics[currentPerson].forEach(index => {
+    const topic = interview.topics[index];
+    const question = document.createElement("div");
+    question.className = "speech question";
+    question.innerHTML = `<small>Blanka se ptá</small><p>${topic.question}</p>`;
+    const answer = document.createElement("div");
+    answer.className = "speech answer";
+    answer.innerHTML = `<small>${person.name}</small><p>${topic.answer}</p>`;
+    log.appendChild(question);
+    log.appendChild(answer);
   });
-  if (dialogueHistory[currentInterview].length) {
-    dialogue.scrollTop = dialogue.scrollHeight;
-  }
+  log.scrollTop = log.scrollHeight;
 
-  const topics = document.getElementById("interviewTopics");
-  topics.replaceChildren();
+  const topics = document.getElementById("topicList");
+  topics.innerHTML = "";
   interview.topics.forEach((topic, index) => {
-    const asked = askedTopics[currentInterview].has(index);
+    const asked = chosenTopics[currentPerson].has(index);
     const button = document.createElement("button");
-    button.className = "topic-button";
     button.type = "button";
+    button.className = "topic-button";
     button.disabled = asked;
     button.textContent = asked ? `✓ ${topic.label}` : topic.label;
-    button.addEventListener("click", () => askInterviewTopic(index));
+    button.addEventListener("click", () => chooseTopic(index));
     topics.appendChild(button);
   });
-  document.getElementById("interviewStep").textContent =
-    `${askedTopics[currentInterview].size} / ${interview.topics.length} témat probráno`;
-  document.getElementById("interviewNext").innerHTML = "Ukončit rozhovor <span>✓</span>";
+  document.getElementById("topicCount").textContent =
+    `${chosenTopics[currentPerson].size} / 3 témat`;
 }
 
-function askInterviewTopic(index) {
-  const interview = interviews[currentInterview];
-  if (askedTopics[currentInterview].has(index)) return;
-  askedTopics[currentInterview].add(index);
-  const topic = interview.topics[index];
-  dialogueHistory[currentInterview].push({ topic, person: suspects[currentInterview] });
-  if (askedTopics[currentInterview].size === interview.topics.length) {
-    interviewed.add(currentInterview);
-    updateInterviewProgress();
-  }
+function chooseTopic(index) {
+  if (chosenTopics[currentPerson].has(index)) return;
+  chosenTopics[currentPerson].add(index);
+  if (chosenTopics[currentPerson].size === 3) interviewed.add(currentPerson);
   renderInterview();
+  updateProgress();
+  renderNav();
+  renderRoom(currentRoom);
+  document.getElementById("interviewModal").classList.remove("hidden");
 }
 
-function advanceInterview() {
+function updateProgress() {
+  const count = interviewed.size;
+  document.getElementById("progressText").textContent = `${count} / 6`;
+  document.getElementById("progressBar").style.width = `${count / 6 * 100}%`;
+  const button = document.getElementById("accuseButton");
+  button.disabled = count < 6;
+  button.title = count < 6 ? "Nejdřív vyslechni celou rodinu" : "Vybrat pachatele";
+}
+
+function closeInterview() {
   document.getElementById("interviewModal").classList.add("hidden");
   renderRoom(currentRoom);
 }
 
-function updateInterviewProgress() {
-  const count = interviewed.size;
-  document.getElementById("interviewCount").textContent = `${count} / 6`;
-  document.getElementById("progressText").textContent = `${count} / 6 osob`;
-  document.getElementById("interviewStatus").textContent = `${count} / 6 vyslechnuto`;
-  document.getElementById("progressBar").style.width = `${count / 6 * 100}%`;
-  const accusation = document.getElementById("accuseButton");
-  accusation.disabled = count < 6;
-  accusation.title = count < 6 ? "Nejdřív vyslechni všechny podezřelé" : "Obvinit podezřelého";
-}
-
-function updateRoomStatus(room) {
-  const cast = roomCast[room];
-  const remaining = cast.filter(([id]) => id !== "blanka" && !interviewed.has(id)).length;
-  document.getElementById("roomStatus").textContent =
-    remaining === 0
-      ? cast.some(([id]) => id === "blanka") ? "Vyšetřovatelka" : "Rozhovory dokončeny"
-      : `${remaining} ${remaining === 1 ? "osoba" : "osoby"} k výslechu`;
-}
-
 function renderSuspects() {
-  const container = document.getElementById("suspects");
-  container.innerHTML = "";
+  const grid = document.getElementById("suspectGrid");
+  grid.innerHTML = "";
   ["eliska","dominik","elisabeth","stepan","valca","jiri"].forEach(id => {
-    const s = suspects[id];
-    const button = document.createElement("button");
-    button.className = "suspect-button";
-    button.type = "button";
-    button.innerHTML = `<div class="avatar">${character(id,s.name,"50%",.78)}</div><strong>${s.name}</strong>`;
-    button.addEventListener("click", () => makeAccusation(id));
-    container.appendChild(button);
+    const person = people[id];
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "suspect-card";
+    card.innerHTML = `<div class="portrait-mini">${character(id, false)}</div><strong>${person.name}</strong>`;
+    card.addEventListener("click", () => accuse(id));
+    grid.appendChild(card);
   });
 }
 
-function makeAccusation(id) {
+function accuse(id) {
   document.getElementById("accusationModal").classList.add("hidden");
-  const resultModal = document.getElementById("resultModal");
-  resultModal.classList.remove("hidden");
-  const person = suspects[id];
-  const solution = document.getElementById("solution");
-  if (id === "jiri") {
-    document.getElementById("resultIcon").textContent = "🏆";
-    document.getElementById("resultKicker").textContent = "PŘÍPAD VYŘEŠEN";
-    document.getElementById("resultTitle").textContent = "Pachatel: Jiří Těšínský";
-    document.getElementById("resultText").textContent = "Jiří cukroví odnesl do sklepa s tím, že si vezme jen pár kousků k zápasu. Nakonec snědl skoro všechno a prázdné plechy vrátil do kuchyně. Styděl se přiznat, že neodolal, a spoléhal na to, že si rodina bude navzájem odporovat.";
-  } else {
-    document.getElementById("resultIcon").textContent = "🔍";
-    document.getElementById("resultKicker").textContent = "CHYBNÁ OBVINĚNÍ";
-    document.getElementById("resultTitle").textContent = `${person.name} to nebyl`;
-    document.getElementById("resultText").textContent = "Tohle obvinění neplatí. Skutečným pachatelem byl Jiří Těšínský — a takhle se to dalo poznat:";
-  }
-  solution.classList.remove("hidden");
-  solution.innerHTML = `<strong>Jak se to dalo odhalit:</strong><ul>
-    <li>Jiří tvrdil, že celý čas sledoval živý zápas, ale Valčina fotka ukázala, že televize přehrávala záznam.</li>
-    <li>Jiří přiznal, že šel do sklepa pro prodlužovačku. Dominik slyšel krátce poté kovový plech posouvaný po schodech.</li>
-    <li>Štěpán vzpomněl, že se ho Jiří ptal, jestli lze přenos vrátit zpátky — Jiří tedy věděl, že se na záznam může vymluvit.</li>
-    <li>Eliška potvrdila, že plechy nechala na lince vychladnout; nikomu neřekla, aby je odnášel.</li>
-    <li>Elisabethino vyprávění o „sáňkách“ nebylo samo o sobě spolehlivé, ale zapadlo do zvuku plechu a kroků, které slyšeli dospělí.</li>
-  </ul>`;
+  const correct = id === "stepan";
+  document.getElementById("resultIcon").textContent = correct ? "✦" : "×";
+  document.getElementById("resultOverline").textContent = correct ? "Případ uzavřen" : "Špatná domněnka";
+  document.getElementById("resultTitle").textContent = correct
+    ? "Pachatel je Štěpán"
+    : `${people[id].name} to nebyl`;
+  document.getElementById("resultText").textContent = correct
+    ? "Pachatel se spoléhal na to, že všichni budou sledovat jiné podezřelé. Pak se jenom vrátí do herny a přečte si, co si o něm mysleli."
+    : "Tato osoba se přiznala jen k vlastní malé lži. Skutečný řetězec času ukazuje jinam.";
+  document.getElementById("solution").innerHTML = `
+    <strong>Jak to dává smysl:</strong>
+    <ol>
+      <li>Štěpán tvrdí, že celou dobu hrál Xbox. Záznam ale ukazuje pauzu přesně 16:17–16:19.</li>
+      <li>Eliška ho v tu chvíli potkala u kuchyně s ubrouskem a kulatým předmětem pod tričkem.</li>
+      <li>Valča viděla modré tričko u schodů přesně ve chvíli, kdy šel Štěpán z herny.</li>
+      <li>Dominik slyšel cinknutí plechu, když Štěpán býval nahoře. Jiří ho viděl mimo hernu.</li>
+      <li>Štěpán cukroví odnesl do herny, trochu ochutnal a prázdné plechy přinesl zpátky, aby to znovu zamotal.</li>
+    </ol>`;
+  document.getElementById("resultModal").classList.remove("hidden");
 }
 
-document.querySelectorAll(".room-button").forEach(btn => btn.addEventListener("click", () => renderRoom(btn.dataset.room)));
-document.getElementById("closeInterview").addEventListener("click", advanceInterview);
-document.getElementById("interviewNext").addEventListener("click", advanceInterview);
-document.getElementById("interviewModal").addEventListener("click", event => {
-  if (event.target.id === "interviewModal") advanceInterview();
+document.getElementById("playButton").addEventListener("click", () => {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  renderRoom("kitchen");
 });
+document.getElementById("brandButton").addEventListener("click", () => {
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+});
+document.getElementById("closeInterview").addEventListener("click", closeInterview);
+document.getElementById("finishInterview").addEventListener("click", closeInterview);
 document.getElementById("accuseButton").addEventListener("click", () => {
   renderSuspects();
   document.getElementById("accusationModal").classList.remove("hidden");
 });
-document.querySelector("#accusationModal .modal-close").addEventListener("click", () => document.getElementById("accusationModal").classList.add("hidden"));
-document.getElementById("restartButton").addEventListener("click", () => location.reload());
-window.addEventListener("resize", () => {
-  const illustration = document.querySelector(".room-illustration");
-  if (illustration) {
-    illustration.setAttribute(
-      "preserveAspectRatio",
-      window.matchMedia("(max-width: 650px)").matches ? "none" : "xMidYMid slice"
-    );
-  }
+document.querySelector(".accusation-close").addEventListener("click", () => {
+  document.getElementById("accusationModal").classList.add("hidden");
 });
-
-renderRoom("kitchen");
-updateInterviewProgress();
-startStory();
+document.getElementById("restartButton").addEventListener("click", () => location.reload());
