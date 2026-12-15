@@ -2,9 +2,9 @@
 
 Česká vánoční detektivní hra o zmizelém lineckém, perníčcích a dalších druzích cukroví.
 
-## Hrát
+## Zveřejnit a hrát
 
-Po zapnutí GitHub Pages bude hra dostupná na:
+V nastavení repozitáře otevřete **Settings → Pages** a u **Build and deployment → Source** vyberte **GitHub Actions**. Poté spusťte workflow **Deploy static game to GitHub Pages** v záložce Actions. Hra bude dostupná na:
 
 https://bumblebecz-hub.github.io/kradez-cukrovi-u-tesinskych/
 
