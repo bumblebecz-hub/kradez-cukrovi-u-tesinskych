@@ -34,7 +34,6 @@
         </a>
         <div class="case-progress"><span class="progress-label">VYSLECHNUTO</span><span id="progressText">0 / 6 osob</span><span class="progress-track"><i id="progressBar"></i></span></div>
         <div class="top-actions">
-          <button id="evidenceButton" class="icon-button" type="button"><span>▤</span> Zápisník <b id="evidenceCount">0</b></button>
           <button id="accuseButton" class="accuse-button" type="button" disabled title="Nejdřív vyslechni všechny podezřelé">Obvinit <span>→</span></button>
         </div>
       </header>
@@ -58,31 +57,19 @@
               <h2 id="roomTitle">Kuchyň</h2>
             </div>
             <div class="room-tools">
-              <span id="roomStatus" class="room-status">3 stopy k prozkoumání</span>
+              <span id="roomStatus" class="room-status">1 osoba k výslechu</span>
               <span id="interviewStatus" class="interview-status">0 / 6 vyslechnuto</span>
-              <span class="click-hint"><i></i> Zastav se u rodiny a prohlédni stopy</span>
+              <span class="click-hint"><i></i> Klikni na člena rodiny a promluv si s ním</span>
             </div>
           </div>
           <div id="room" class="room-stage" aria-live="polite"></div>
           <div class="stage-footer">
             <div><span class="footer-key">VYŠETŘOVATELKA</span><strong>Blanka Těšínská</strong></div>
             <p id="roomDescription">Plechy jsou prázdné. Kde začít hledat?</p>
-            <button class="footer-evidence" id="footerEvidence" type="button">Otevřít zápisník <span>↗</span></button>
           </div>
         </div>
       </div>
     </section>
-
-    <aside id="evidencePanel" class="drawer" aria-hidden="true">
-      <div class="drawer-backdrop"></div>
-      <div class="drawer-card">
-        <div class="drawer-header">
-          <div><small>BLANČIN VYŠETŘOVACÍ ZÁPISNÍK</small><h2>Shromážděné stopy</h2></div>
-          <button id="closeEvidence" class="close-button" type="button" aria-label="Zavřít">×</button>
-        </div>
-        <div id="cluesList" class="clues-list"></div>
-      </div>
-    </aside>
 
     <section id="interviewModal" class="modal hidden" aria-label="Výslech podezřelého">
       <article class="modal-card interview-card">
@@ -92,21 +79,11 @@
           <div><p class="eyebrow">RODINNÝ VÝSLECH</p><h2 id="interviewName"></h2><p id="interviewRole"></p></div>
         </div>
         <div id="interviewDialogue" class="interview-dialogue"></div>
+        <div id="interviewTopics" class="interview-topics"></div>
         <div class="interview-controls">
-          <span id="interviewStep">OTÁZKA 1 / 2</span>
-          <button id="interviewNext" class="primary-button" type="button">Další otázka <span>→</span></button>
+          <span id="interviewStep">0 / 3 témat probráno</span>
+          <button id="interviewNext" class="primary-button" type="button">Ukončit rozhovor <span>✓</span></button>
         </div>
-      </article>
-    </section>
-
-    <section id="clueModal" class="modal hidden" aria-label="Nalezená stopa">
-      <article class="modal-card single-clue-card">
-        <button id="closeClue" class="close-button modal-close" type="button" aria-label="Zavřít stopu">×</button>
-        <div id="singleClueIcon" class="single-clue-icon"></div>
-        <p id="singleClueRoom" class="eyebrow"></p>
-        <h2 id="singleClueTitle"></h2>
-        <p id="singleClueText"></p>
-        <button id="clueDone" class="primary-button" type="button">Rozumím <span>✓</span></button>
       </article>
     </section>
 
@@ -115,7 +92,7 @@
         <button class="close-button modal-close" type="button" aria-label="Zavřít">×</button>
         <p class="eyebrow">Konečné rozhodnutí</p>
         <h2>Kdo snědl cukroví?</h2>
-        <p>Prohlédni si všechny důkazy a vyber jednoho člena rodiny.</p>
+        <p>Vyslechni všech šest členů rodiny a zvaž, čí výpověď si odporuje.</p>
         <div id="suspects" class="suspects"></div>
       </div>
     </section>

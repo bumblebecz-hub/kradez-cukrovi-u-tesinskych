@@ -10,90 +10,73 @@ const suspects = {
 
 const interviews = {
   eliska: {
-    question: "Co jste dělala kolem půl páté, když se ztratilo cukroví?",
-    answer: "Skládala jsem v ložnici prádlo. Do kuchyně jsem šla až potom, abych uklidila plechy. S vařením jsem dnes skončila dřív.",
-    suspicion: "Koho podezíráte?",
-    accusation: "Valču. Pořád pozoruje, co kdo dělá, a kolem kuchyně se motala s telefonem."
+    opening: "Samozřejmě vám všechno řeknu. Jen doufám, že se z toho nestane rodinná hádka — Vánoce jsou za dveřmi.",
+    topics: [
+      { label: "Kdy cukroví zmizelo?", question: "Kdy jste naposledy viděla všechny plechy pohromadě?", answer: "Kolem 16:05 jsem je položila na kuchyňskou linku, aby vychladly. Blanka šla pro stuhy a já nahoru skládat prádlo. Vrátila jsem se asi v 16:20 a plechy byly prázdné." },
+      { label: "Kdo se pohyboval po domě?", question: "Potkala jste někoho cestou z kuchyně?", answer: "Dominik přišel pro hrnek ještě před půl čtvrtou. Později jsem z ložnice zaslechla dveře od sklepa, ale nepoznala jsem, kdo je otevřel. Jiří tvrdil, že celý čas sledoval zápas." },
+      { label: "Koho podezíráte?", question: "Máte důvod někoho podezírat?", answer: "Valča si všímá každého pohybu a pořád něco fotí. To ale neznamená, že cukroví vzala. Dominik byl v kuchyni dřív, než plechy zmizely, a já sama jsem tam pekla." }
+    ]
   },
   dominik: {
-    question: "Kde jste byl, když Blanka našla prázdné plechy?",
-    answer: "V kuřárně ve sklepě. Kouřil jsem tam sám. Venku jsem potkal Jiřího, ale domů jsem se vrátil až po něm.",
-    suspicion: "Koho podezíráte?",
-    accusation: "Štěpána. Celý den mluvil o tom, že má chuť na něco sladkého. A v pracovně měl otevřený chat."
+    opening: "Jestli se ptáte na kouř, byl jsem ve sklepní kuřárně. V domě nekouřím. A cukroví jsem si nevzal.",
+    topics: [
+      { label: "Váš časový plán", question: "Kdy jste byl v kuřárně a kdy jste odtamtud odešel?", answer: "Sešel jsem dolů krátce po čtvrté a zůstal tam asi deset minut. Když jsem vyšel, bylo něco po 16:15. Cestou jsem na schodech zaslechl kovové cinknutí, jako když někdo posouvá plech." },
+      { label: "Zvuk ze schodů", question: "Viděl jste, kdo ten plech nesl?", answer: "Ne. Byl jsem dole a dveře byly přivřené. Slyšel jsem kroky nahoru, potom zase dolů. Nechtěl jsem se plést do toho, kdo si co bere z kuchyně." },
+      { label: "Koho podezíráte?", question: "Komu podle vás nejvíc vadilo, že se cukroví nesmí ochutnávat?", answer: "Štěpán se pořád ptal, kdy už bude hotovo. Ale když jsem vyšel ze sklepa, seděl u Xboxu. Jiří říkal, že se od televize ani nehnul." }
+    ]
   },
   elisabeth: {
-    question: "Elisabeth, viděla jsi někoho u cukroví?",
-    answer: "Já jsem Anýsek! Byla jsem u robotů. Perníček měl oči a robot ho hlídal. Možná ho snědl Jiřík!",
-    suspicion: "A koho podezírá Anýsek?",
-    accusation: "Jiříka! Koukal na hokej a hokejisti mají hlad. Já jsem ale jen ochutnala malinký kousek."
+    opening: "Já jsem Anýsek! Robot je policajt a hlídá pokoj. Ale na cukroví se mě ptejte potichu, panenka už spí.",
+    topics: [
+      { label: "Co jsi slyšela?", question: "Slyšela jsi ten den něco zvláštního?", answer: "Někdo šel dup-dup po schodech. Potom bylo cink! Myslela jsem, že robot veze plech jako sáňky. Já jsem Anýsek, já nic nesnědla." },
+      { label: "Kdo byl v kuchyni?", question: "Vzpomeneš si, koho jsi viděla u kuchyně?", answer: "Děda měl takový kabát. Nebo to byl polštář? Viděla jsem jenom záda. Pak říkal, že hokej už začal, ale v televizi byl ještě někdo, kdo uklízel led." },
+      { label: "Kdo si cukroví zaslouží?", question: "Koho bys pozvala na jeden perníček?", answer: "Babičku! A robota. A dědu, protože fandil. Ale plech jsem neviděla, to byla možná moje deka. Já jsem Anýsek!" }
+    ]
   },
   stepan: {
-    question: "Co jste dělal v pracovně mezi čtvrtou a půl pátou?",
-    answer: "Hrál jsem Xbox. Zápas běžel skoro celou dobu, jen jsem si odskočil pro nabíječku. Do kuchyně jsem vůbec nešel.",
-    suspicion: "Koho podezíráte?",
-    accusation: "Elišku. Pořád něco uklízí, a tak se mohla dostat k plechům, aniž by si toho někdo všiml."
+    opening: "Jestli jde o cukroví, tak jsem ho nebral. Měl jsem rozehraný zápas a doma jsou důležitější věci než sušenky.",
+    topics: [
+      { label: "Xbox a přestávka", question: "Byl jste opravdu celou dobu v pracovně?", answer: "Hrál jsem. Hra se kolem 16:13 na chvíli odpojila, tak jsem se zvedl pro nabíječku do chodby. V kuchyni jsem se nezastavil. Táta se mě později ptal, jestli se dá přenos v televizi vrátit zpátky." },
+      { label: "Jiřího hokej", question: "Všiml jste si, jestli Jiří sledoval zápas živě?", answer: "Říkal, že viděl gól přesně ve chvíli, kdy padl. Ale já slyšel komentátora stejnou větu dvakrát — jednou z televize a podruhé, když si táta pustil záznam na telefonu." },
+      { label: "Koho podezíráte?", question: "Kdo měl podle vás nejlepší příležitost?", answer: "Eliška se v kuchyni vyzná a mohla plechy uklidit. Jenže by mi přišlo divné, kdyby vzala všechno, včetně perníčků. Já jsem měl sluchátka, takže nevím, kdo chodil kolem." }
+    ]
   },
   valca: {
-    question: "Čeho jste si všimla, když se cukroví ztratilo?",
-    answer: "Seděla jsem v obýváku. Z kuchyně někdo vyšel s ubrouskem, ale viděla jsem jen záda. Pak jsem šla za Eliškou.",
-    suspicion: "Koho podezíráte?",
-    accusation: "Dominika. Vrátil se ze sklepa a na rukávu měl mouku. Tvrdil, že se ničeho nedotkl."
+    opening: "Já si všímám věcí, to je pravda. Ale všimnout si něčeho a vědět, co to znamená, jsou dvě různé věci.",
+    topics: [
+      { label: "Fotka z obýváku", question: "Proč jste fotila cukroví?", answer: "Chtěla jsem poslat Elišce fotku hezky srovnaných plechů. Bylo to krátce po čtvrté. V pozadí je vidět televize, ale všimla jsem si toho až později." },
+      { label: "Co bylo v televizi?", question: "Co jste si na fotce všimla?", answer: "Na obrazovce je malá značka opakování. Ne živý přenos. Jiří pak tvrdil, že viděl gól přesně v okamžiku, kdy padl. To mi časově nesedělo, ale třeba se jen spletl." },
+      { label: "Koho podezíráte?", question: "Koho jste viděla poblíž kuchyně?", answer: "Kolem 16:12 se Jiří zvedl od televize. Když jsem se podívala znovu, už seděl zpátky. Dominik přišel ze sklepa později a Štěpán byl většinu času u Xboxu." }
+    ]
   },
   jiri: {
-    question: "Kde jste byl v době, kdy zmizelo cukroví?",
-    answer: "V obýváku jsem sledoval NHL. Pivo nepiju. Dominik říká, že mě potkal u schodů, ale já si ten čas pamatuju jinak.",
-    suspicion: "Koho podezíráte?",
-    accusation: "Elisabeth. Je malá, ale na stoličku dosáhne. A když se jí zeptáte, hned mluví o Anýskovi."
+    opening: "Všichni se tváří, jako bych měl plán na loupež. Já jsem koukal na hokej. Aspoň myslím, že jsem koukal.",
+    topics: [
+      { label: "Kde jste byl?", question: "Můžete popsat, co jste dělal od čtyř do půl páté?", answer: "Většinou jsem seděl v obýváku. Na chvíli jsem šel do sklepa pro prodlužovačku, protože mi zhasla lampa. Dlouho jsem tam nebyl. Do kuchyně jsem nešel." },
+      { label: "Hokejový přenos", question: "Říkal jste, že jste viděl gól živě. Jste si tím jistý?", answer: "Viděl jsem gól a slyšel komentátora. Jestli to bylo živě, nebo opakování, to už nevím. Valča má pořád telefon v ruce, možná si všimla víc než já." },
+      { label: "Koho podezíráte?", question: "Kdo mohl cukroví vzít?", answer: "Dominik chodil do sklepa a Štěpán měl pauzu ve hře. Já jsem se vrátil k televizi ještě předtím, než Blanka přišla. Plechy už byly prázdné — to jsem poznal podle toho, jak Eliška mluvila." }
+    ]
   }
 };
 
-const clues = {
-  kitchen: [
-    { id:"trays", icon:"🍪", title:"Plech po lineckém", text:"Zbyl jen jeden linecký kroužek bez marmelády a pár drobků. Perníčky i vanilkové rohlíčky zmizely." },
-    { id:"stool", icon:"🪜", title:"Stolička u linky", text:"Stolička je přisunutá k lince. Na sedátku je tenký poprašek moučkového cukru." },
-    { id:"crumbs", icon:"🔎", title:"Drobky k herně", text:"Drobky vedou od plechů přes kuchyň ke schodům. Na jednom je otisk malého prstu." }
-  ],
-  living: [
-    { id:"sofa", icon:"👀", title:"Valčin výhled", text:"Z gauče je vidět kuchyňská chodba. Valča mohla sledovat, kdo procházel — ale nepoznala obličej." },
-    { id:"tv", icon:"📺", title:"Jiřího hokej", text:"Zápas běžel dál, ale ovladač leží na zemi. Nikdo nepotvrdil, že Jiří seděl u televize celou dobu." },
-    { id:"phone", icon:"📱", title:"Telefon pod polštářem", text:"Na telefonu je otevřená fotka tácu s cukrovím pořízená krátce před zmizením. Valča tvrdí, že ho nepoužívala." }
-  ],
-  bedroom: [
-    { id:"blanket", icon:"🧺", title:"Prádlo na posteli", text:"Eliška říká, že skládala prádlo. Na dece je ale drobek lineckého s malinovou marmeládou." },
-    { id:"hair", icon:"✨", title:"Vlákno na svetru", text:"Na dece ulpělo dlouhé světlé vlákno. Může patřit Valče, ale podobnou přízi má i Eliščin svetr." },
-    { id:"mirror", icon:"🪞", title:"Zamlžené zrcadlo", text:"V zrcadle je otisk dlaně. Je menší než Eliščina, ale větší než Elisabethina." }
-  ],
-  smoking: [
-    { id:"smoke", icon:"🚬", title:"Dva druhy popela", text:"V kuřárně se smí kouřit. V popelníku jsou dva nedopalky — jeden čerstvý a druhý dávno vychladlý." },
-    { id:"jiri", icon:"🏒", title:"Záznam NHL", text:"Na televizi je pozastavený přenos. Jiřího oblíbený tým právě skóroval, ale nikdo neví, kdo ovladač zmáčkl." },
-    { id:"alibi", icon:"🕰️", title:"Mouka na rukávu", text:"Na opěradle zůstal světlý otisk. Může to být mouka z kuchyně, nebo popel z krbu." }
-  ],
-  office: [
-    { id:"laptop", icon:"🎮", title:"Xboxový zápas", text:"Herní záznam ukazuje, že Štěpán hrál bez přerušení. Ovladač se ale na chvíli odpojil přesně v 16:19." },
-    { id:"keyboard", icon:"⌨️", title:"Zpráva v rodinném chatu", text:"Někdo napsal: „Linecké je nejlepší.“ Zpráva přišla z telefonu, který byl tou dobou v obýváku." },
-    { id:"planner", icon:"📓", title:"Seznam pečení", text:"Eliška odškrtla linecké, perníčky i rohlíčky. U každého druhu je poznámka o jiné náplni." }
-  ],
-  playroom: [
-    { id:"toy", icon:"🤖", title:"Robotí zásobník", text:"V robotově ruce je drobek lineckého. Zásobník je ale moc vysoko na to, aby na něj Elisabeth dosáhla bez stoličky." },
-    { id:"dolls", icon:"🎀", title:"Panenka s marmeládou", text:"Na panence je malinová marmeláda a tři drobky. Elisabeth tvrdí, že panenka cukroví nejedla." },
-    { id:"elisabeth", icon:"🗣️", title:"„Já jsem Anýsek“", text:"Elisabeth si hrála na Anýska — jméno, které používá, když něco vyvede. Na rukávu má stejný cukr jako stolička." }
-  ]
-};
-
 const roomConfig = {
-  kitchen: { kicker:"PŘÍZEMÍ · 16:20", title:"Kuchyň", wall:"#d5d4bd", floor:"#b99c76", description:"Plechy jsou prázdné. Kde začít hledat?" },
-  living: { kicker:"PŘÍZEMÍ · 16:24", title:"Obývák", wall:"#d8cbb1", floor:"#b18b67", description:"Rodina tvrdí, že každý byl jinde. Kdo si pamatuje co?" },
-  bedroom: { kicker:"PRVNÍ PATRO · 16:28", title:"Ložnice", wall:"#d3d4c3", floor:"#b99a72", description:"Mezi dekami a polštáři se může skrývat víc než jen nepořádek." },
-  smoking: { kicker:"SUTERÉN · 16:31", title:"Kuřárna", wall:"#9eac9d", floor:"#897d69", description:"Kouření je dovoleno jen tady, v kuřárně ve sklepě." },
-  office: { kicker:"PRVNÍ PATRO · 16:35", title:"Pracovna", wall:"#c1cbb9", floor:"#ae906d", description:"Herní přestávka může být dobré alibi. Nebo taky ne." },
-  playroom: { kicker:"PRVNÍ PATRO · 16:38", title:"Dětský pokoj", wall:"#e2cdb0", floor:"#b99068", description:"Roboti, panenky a jedna malá podezřelá, co říká: „Já jsem Anýsek.“" }
+  kitchen: { kicker:"PŘÍZEMÍ · 16:20", title:"Kuchyň", wall:"#d5d4bd", floor:"#b99c76", description:"Linecké, perníčky i vanilkové rohlíčky zmizely. Vysvětlení hledej v tom, co si rodina pamatuje." },
+  living: { kicker:"PŘÍZEMÍ · 16:24", title:"Obývák", wall:"#d8cbb1", floor:"#b18b67", description:"Valča a Jiří byli nejblíž kuchyni. Každý ale popisuje odpoledne jinak." },
+  bedroom: { kicker:"PRVNÍ PATRO · 16:28", title:"Ložnice", wall:"#d3d4c3", floor:"#b99a72", description:"Eliška skládala prádlo. Dveře od sklepa jsou odsud slyšet." },
+  smoking: { kicker:"SUTERÉN · 16:31", title:"Kuřárna", wall:"#9eac9d", floor:"#897d69", description:"Kouřit se smí jen tady. Dominik mohl slyšet, kdo chodil po schodech." },
+  office: { kicker:"PRVNÍ PATRO · 16:35", title:"Pracovna", wall:"#c1cbb9", floor:"#ae906d", description:"Štěpánův Xbox měl krátkou pauzu. Byla to náhoda, nebo příležitost?" },
+  playroom: { kicker:"PRVNÍ PATRO · 16:38", title:"Dětský pokoj", wall:"#e2cdb0", floor:"#b99068", description:"Elisabeth si hraje na Anýska. Z jejího vyprávění možná vypadne nečekaný detail." }
 };
 
-let found = new Set();
 let interviewed = new Set();
+const askedTopics = Object.fromEntries(
+  Object.keys(interviews).map(id => [id, new Set()])
+);
+const dialogueHistory = Object.fromEntries(
+  Object.keys(interviews).map(id => [id, []])
+);
 let currentRoom = "kitchen";
 let currentInterview = null;
-let interviewStep = 0;
 
 const characterArt = {
   blanka: { skin:"#e8b99a", hair:"#171816", clothes:"#a94f48", back:'<path d="M39 73Q25 32 42 12Q69-7 96 14Q117 37 101 76L106 145Q92 162 82 143L82 82Q68 69 51 84L48 145Q35 161 25 144Z"/>', front:'<path d="M36 50Q39 8 68 8Q98 8 101 48Q85 35 75 37Q53 33 37 57Z"/><path d="M37 45L27 113Q29 127 43 132L49 61Z"/><path d="M100 44L108 111Q105 126 92 132L86 59Z"/>' },
@@ -214,7 +197,9 @@ const roomCast = {
 };
 
 function sceneMarkup(room) {
-  const cast = roomCast[room].map(([id,left,scale]) => character(id, suspects[id].name, left, scale, interviewed.has(id), true)).join("");
+  const cast = roomCast[room].map(([id,left,scale]) =>
+    character(id, suspects[id].name, left, scale, interviewed.has(id), id !== "blanka")
+  ).join("");
   return `<div class="scene scene-${room}">
     <svg class="room-illustration" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -228,15 +213,6 @@ function sceneMarkup(room) {
   </div>`;
 }
 
-const hotspotPositions = {
-  kitchen: [{id:"trays",x:48,y:69,i:"🍪"},{id:"stool",x:83,y:74,i:"🪜"},{id:"crumbs",x:78,y:87,i:"🔎"}],
-  living: [{id:"sofa",x:34,y:63,i:"👀"},{id:"tv",x:92,y:34,i:"📺"},{id:"phone",x:50,y:67,i:"📱"}],
-  bedroom: [{id:"blanket",x:63,y:76,i:"🧸"},{id:"hair",x:58,y:62,i:"✨"},{id:"mirror",x:21,y:41,i:"🪞"}],
-  smoking: [{id:"smoke",x:67,y:57,i:"🚬"},{id:"jiri",x:64,y:31,i:"🏒"},{id:"alibi",x:87,y:66,i:"🕰️"}],
-  office: [{id:"laptop",x:51,y:50,i:"💻"},{id:"keyboard",x:51,y:64,i:"⌨️"},{id:"planner",x:19,y:25,i:"📓"}],
-  playroom: [{id:"toy",x:40,y:57,i:"🤖"},{id:"dolls",x:28,y:68,i:"🎀"},{id:"elisabeth",x:47,y:39,i:"🗣️"}]
-};
-
 function renderRoom(room) {
   currentRoom = room;
   const stage = document.getElementById("room");
@@ -249,21 +225,7 @@ function renderRoom(room) {
   stage.style.setProperty("--room-wall", config.wall);
   stage.style.setProperty("--room-floor", config.floor);
 
-  hotspotPositions[room].forEach(pos => {
-    const clue = clues[room].find(c => c.id === pos.id);
-    const foundClass = found.has(pos.id) ? "found" : "";
-    const button = document.createElement("button");
-    button.className = `hotspot ${foundClass}`;
-    button.style.left = `${pos.x}%`;
-    button.style.top = `${pos.y}%`;
-    button.type = "button";
-    button.setAttribute("aria-label", found.has(pos.id) ? clue.title : "Neprozkoumaná stopa");
-    button.innerHTML = `${found.has(pos.id) ? "✓" : pos.i}<span class="hotspot-label">${found.has(pos.id) ? clue.title : "Prozkoumat"}</span>`;
-    button.addEventListener("click", () => findClue(room, pos.id));
-    stage.appendChild(button);
-  });
-
-  stage.querySelectorAll(".character").forEach(person => {
+  stage.querySelectorAll(".character[data-suspect]").forEach(person => {
     const open = () => openInterview(person.dataset.suspect);
     person.addEventListener("click", open);
     person.addEventListener("keydown", event => {
@@ -281,34 +243,8 @@ function renderRoom(room) {
   updateRoomStatus(room);
 }
 
-function findClue(room, id) {
-  const clue = clues[room].find(item => item.id === id);
-  if (found.has(id)) {
-    openClue(room, clue);
-    return;
-  }
-  found.add(id);
-  document.getElementById("evidenceCount").textContent = found.size;
-  document.querySelector(`.room-button[data-room="${room}"]`).classList.add("has-clue");
-  renderRoom(room);
-  openClue(room, clue);
-}
-
-function openClue(room, clue) {
-  document.getElementById("singleClueIcon").textContent = clue.icon;
-  document.getElementById("singleClueRoom").textContent = roomConfig[room].title.toUpperCase();
-  document.getElementById("singleClueTitle").textContent = clue.title;
-  document.getElementById("singleClueText").textContent = clue.text;
-  document.getElementById("clueModal").classList.remove("hidden");
-}
-
-function closeClue() {
-  document.getElementById("clueModal").classList.add("hidden");
-}
-
 function openInterview(id) {
   currentInterview = id;
-  interviewStep = 0;
   renderInterview();
   document.getElementById("interviewModal").classList.remove("hidden");
 }
@@ -319,25 +255,67 @@ function renderInterview() {
   document.getElementById("interviewName").textContent = person.name;
   document.getElementById("interviewRole").textContent = person.role;
   document.getElementById("interviewPortrait").innerHTML = character(currentInterview, person.name, "50%", .82);
-  const question = interviewStep === 0 ? interview.question : interview.suspicion;
-  const answer = interviewStep === 0 ? interview.answer : interview.accusation;
-  document.getElementById("interviewDialogue").innerHTML = `
-    <div class="question-bubble"><small>BLANKA SE PTÁ</small><p>${question}</p></div>
-    <div class="answer-bubble"><small>${person.name.toUpperCase()} ODPOVÍDÁ</small><p>${answer}</p></div>`;
-  document.getElementById("interviewStep").textContent = `OTÁZKA ${interviewStep + 1} / 2`;
-  document.getElementById("interviewNext").innerHTML = interviewStep === 0
-    ? 'Další otázka <span>→</span>'
-    : 'Ukončit výslech <span>✓</span>';
+  const dialogue = document.getElementById("interviewDialogue");
+  dialogue.replaceChildren();
+  const opening = document.createElement("div");
+  opening.className = "answer-bubble";
+  opening.innerHTML = `<small>${person.name.toUpperCase()}</small>`;
+  const openingText = document.createElement("p");
+  openingText.textContent = interview.opening;
+  opening.appendChild(openingText);
+  dialogue.appendChild(opening);
+  dialogueHistory[currentInterview].forEach(({ topic, person }) => {
+    const questionBubble = document.createElement("div");
+    questionBubble.className = "question-bubble";
+    questionBubble.innerHTML = "<small>BLANKA SE PTÁ</small>";
+    const question = document.createElement("p");
+    question.textContent = topic.question;
+    questionBubble.appendChild(question);
+    dialogue.appendChild(questionBubble);
+
+    const answerBubble = document.createElement("div");
+    answerBubble.className = "answer-bubble";
+    answerBubble.innerHTML = `<small>${person.name.toUpperCase()} ODPOVÍDÁ</small>`;
+    const answer = document.createElement("p");
+    answer.textContent = topic.answer;
+    answerBubble.appendChild(answer);
+    dialogue.appendChild(answerBubble);
+  });
+  if (dialogueHistory[currentInterview].length) {
+    dialogue.scrollTop = dialogue.scrollHeight;
+  }
+
+  const topics = document.getElementById("interviewTopics");
+  topics.replaceChildren();
+  interview.topics.forEach((topic, index) => {
+    const asked = askedTopics[currentInterview].has(index);
+    const button = document.createElement("button");
+    button.className = "topic-button";
+    button.type = "button";
+    button.disabled = asked;
+    button.textContent = asked ? `✓ ${topic.label}` : topic.label;
+    button.addEventListener("click", () => askInterviewTopic(index));
+    topics.appendChild(button);
+  });
+  document.getElementById("interviewStep").textContent =
+    `${askedTopics[currentInterview].size} / ${interview.topics.length} témat probráno`;
+  document.getElementById("interviewNext").innerHTML = "Ukončit rozhovor <span>✓</span>";
+}
+
+function askInterviewTopic(index) {
+  const interview = interviews[currentInterview];
+  if (askedTopics[currentInterview].has(index)) return;
+  askedTopics[currentInterview].add(index);
+  const topic = interview.topics[index];
+  dialogueHistory[currentInterview].push({ topic, person: suspects[currentInterview] });
+  if (askedTopics[currentInterview].size === interview.topics.length) {
+    interviewed.add(currentInterview);
+    updateInterviewProgress();
+  }
+  renderInterview();
 }
 
 function advanceInterview() {
-  if (interviewStep === 0) {
-    interviewStep = 1;
-    renderInterview();
-    return;
-  }
-  interviewed.add(currentInterview);
-  updateInterviewProgress();
   document.getElementById("interviewModal").classList.add("hidden");
   renderRoom(currentRoom);
 }
@@ -354,36 +332,12 @@ function updateInterviewProgress() {
 }
 
 function updateRoomStatus(room) {
-  const ids = clues[room].map(c => c.id);
-  const foundHere = ids.filter(id => found.has(id)).length;
-  document.getElementById("roomStatus").textContent = foundHere === ids.length ? "Prozkoumáno" : `${ids.length - foundHere} ${ids.length - foundHere === 1 ? "stopa" : "stopy"} zbývají`;
-}
-
-function openEvidence() {
-  const panel = document.getElementById("evidencePanel");
-  panel.classList.add("open");
-  panel.setAttribute("aria-hidden","false");
-  renderEvidence();
-}
-function closeEvidence() {
-  const panel = document.getElementById("evidencePanel");
-  panel.classList.remove("open");
-  panel.setAttribute("aria-hidden","true");
-}
-function renderEvidence() {
-  const list = document.getElementById("cluesList");
-  if (!found.size) {
-    list.innerHTML = `<div class="clue-card empty">Zatím nemáš žádné důkazy.<br><strong>Prohlédni všechny klikací stopy.</strong></div>`;
-    return;
-  }
-  list.innerHTML = "";
-  Object.entries(clues).forEach(([room, items]) => {
-    items.forEach(clue => {
-      if (found.has(clue.id)) {
-        list.insertAdjacentHTML("beforeend", `<article class="clue-card"><div class="clue-icon">${clue.icon}</div><div><strong>${clue.title}</strong><p>${clue.text}</p></div></article>`);
-      }
-    });
-  });
+  const cast = roomCast[room];
+  const remaining = cast.filter(([id]) => id !== "blanka" && !interviewed.has(id)).length;
+  document.getElementById("roomStatus").textContent =
+    remaining === 0
+      ? cast.some(([id]) => id === "blanka") ? "Vyšetřovatelka" : "Rozhovory dokončeny"
+      : `${remaining} ${remaining === 1 ? "osoba" : "osoby"} k výslechu`;
 }
 
 function renderSuspects() {
@@ -405,42 +359,33 @@ function makeAccusation(id) {
   const resultModal = document.getElementById("resultModal");
   resultModal.classList.remove("hidden");
   const person = suspects[id];
-  if (id === "elisabeth") {
+  const solution = document.getElementById("solution");
+  if (id === "jiri") {
     document.getElementById("resultIcon").textContent = "🏆";
     document.getElementById("resultKicker").textContent = "PŘÍPAD VYŘEŠEN";
-    document.getElementById("resultTitle").textContent = "Pachatelka: Elisabeth!";
-    document.getElementById("resultText").textContent = "Správně. Elisabeth si postupně uzobávala linecké, perníčky i rohlíčky — a doufala, že podezření padne na někoho jiného.";
-    document.getElementById("solution").classList.remove("hidden");
-    document.getElementById("solution").innerHTML = `<strong>Jak se to dalo odhalit:</strong><ul>
-      <li>Drobky vedou z kuchyně směrem k dětskému pokoji a na jednom je otisk malého prstu.</li>
-      <li>Stolička u linky i Elisabethin rukáv mají stejný moučkový cukr.</li>
-      <li>V herně jsou drobky lineckého u robota i marmeláda na panence.</li>
-      <li>Elisabeth sama přizná, že „jen ochutnala malinký kousek“, a její vysvětlení o Anýskovi se mění.</li>
-      <li>Ostatní podezřelí si navzájem odporují a ukazují na sebe, ale žádný důkaz nespojuje jejich stopy s cukrem na stoličce.</li>
-    </ul>`;
+    document.getElementById("resultTitle").textContent = "Pachatel: Jiří Těšínský";
+    document.getElementById("resultText").textContent = "Jiří cukroví odnesl do sklepa s tím, že si vezme jen pár kousků k zápasu. Nakonec snědl skoro všechno a prázdné plechy vrátil do kuchyně. Styděl se přiznat, že neodolal, a spoléhal na to, že si rodina bude navzájem odporovat.";
   } else {
     document.getElementById("resultIcon").textContent = "🔍";
     document.getElementById("resultKicker").textContent = "CHYBNÁ OBVINĚNÍ";
     document.getElementById("resultTitle").textContent = `${person.name} to nebyl`;
-    document.getElementById("resultText").textContent = "Tento člen rodiny má alibi, které drží. Případ je uzavřen — vrať se a najdi skutečný důkaz.";
-    document.getElementById("solution").classList.add("hidden");
+    document.getElementById("resultText").textContent = "Tohle obvinění neplatí. Skutečným pachatelem byl Jiří Těšínský — a takhle se to dalo poznat:";
   }
+  solution.classList.remove("hidden");
+  solution.innerHTML = `<strong>Jak se to dalo odhalit:</strong><ul>
+    <li>Jiří tvrdil, že celý čas sledoval živý zápas, ale Valčina fotka ukázala, že televize přehrávala záznam.</li>
+    <li>Jiří přiznal, že šel do sklepa pro prodlužovačku. Dominik slyšel krátce poté kovový plech posouvaný po schodech.</li>
+    <li>Štěpán vzpomněl, že se ho Jiří ptal, jestli lze přenos vrátit zpátky — Jiří tedy věděl, že se na záznam může vymluvit.</li>
+    <li>Eliška potvrdila, že plechy nechala na lince vychladnout; nikomu neřekla, aby je odnášel.</li>
+    <li>Elisabethino vyprávění o „sáňkách“ nebylo samo o sobě spolehlivé, ale zapadlo do zvuku plechu a kroků, které slyšeli dospělí.</li>
+  </ul>`;
 }
 
 document.querySelectorAll(".room-button").forEach(btn => btn.addEventListener("click", () => renderRoom(btn.dataset.room)));
-document.getElementById("evidenceButton").addEventListener("click", openEvidence);
-document.getElementById("footerEvidence").addEventListener("click", openEvidence);
-document.getElementById("closeEvidence").addEventListener("click", closeEvidence);
-document.querySelector(".drawer-backdrop").addEventListener("click", closeEvidence);
-document.getElementById("closeClue").addEventListener("click", closeClue);
-document.getElementById("clueDone").addEventListener("click", closeClue);
-document.querySelector("#clueModal").addEventListener("click", event => {
-  if (event.target.id === "clueModal") closeClue();
-});
-document.getElementById("closeInterview").addEventListener("click", () => document.getElementById("interviewModal").classList.add("hidden"));
+document.getElementById("closeInterview").addEventListener("click", advanceInterview);
 document.getElementById("interviewNext").addEventListener("click", advanceInterview);
 document.getElementById("interviewModal").addEventListener("click", event => {
-  if (event.target.id === "interviewModal") document.getElementById("interviewModal").classList.add("hidden");
+  if (event.target.id === "interviewModal") advanceInterview();
 });
 document.getElementById("accuseButton").addEventListener("click", () => {
   renderSuspects();
