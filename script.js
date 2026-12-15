@@ -9,61 +9,61 @@ const people = {
 };
 
 const rooms = {
-  kitchen:{number:"01",title:"Kuchyň",kicker:"Přízemí · 16:20",time:"16:20",description:"Plechy jsou prázdné. Začínáme u posledního známého místa.",cast:[["blanka","12%",145,1]]},
-  living:{number:"02",title:"Obývák",kicker:"Přízemí · 16:24",time:"16:24",description:"Valča měla dobrý výhled a Jiří sledoval hokej. Jenže každá vzpomínka zní trochu jinak.",cast:[["valca","22%",138,.88],["jiri","72%",145,.92]]},
-  bedroom:{number:"03",title:"Ložnice",kicker:"Patro · 16:28",time:"16:28",description:"Eliška skládala prádlo. Tady může být poslední přesná chvíle před neštěstím.",cast:[["eliska","70%",150,1]]},
-  smoking:{number:"04",title:"Kuřárna",kicker:"Sklep · 16:31",time:"16:31",description:"Dominik kouřil jen ve sklepní kuřárně. Odtud slyšel kroky i kuchyňské dveře.",cast:[["dominik","22%",150,1]]},
-  office:{number:"05",title:"Pracovna / herna",kicker:"Patro · 16:35",time:"16:35",description:"Štěpánův Xbox byl vypnutý, ale přestávka trvala déle, než připouští.",cast:[["stepan","72%",150,1]]},
-  playroom:{number:"06",title:"Dětský pokoj",kicker:"Patro · 16:38",time:"16:38",description:"Elisabeth viděla víc, než kdy umí popsat. Vždycky začíná: „Já jsem Anýsek.“",cast:[["elisabeth","72%",118,.74]]}
+  kitchen:{number:"01",title:"Kuchyň",kicker:"Přízemí · 16:20",time:"16:20",description:"Blanka našla všechny plechy prázdné. Cukroví zmizelo přibližně mezi 16:15 a 16:20.",cast:[["blanka","12%",145,1]]},
+  living:{number:"02",title:"Obývák",kicker:"Přízemí · 16:24",time:"16:24",description:"Valča seděla u pohledu na schody a Jiří sledoval hokej. Oba si pamatují ten stejný okamžik jinak.",cast:[["valca","22%",138,.88],["jiri","72%",145,.92]]},
+  bedroom:{number:"03",title:"Ložnice",kicker:"Patro · 16:28",time:"16:28",description:"Eliška tu skládala prádlo a potkala Štěpána poblíž kuchyně.",cast:[["eliska","70%",150,1]]},
+  smoking:{number:"04",title:"Kuřárna",kicker:"Sklep · 16:31",time:"16:31",description:"Dominik kouří jen ve sklepní kuřárně. Odtud slyšel kroky a kovové cinknutí.",cast:[["dominik","22%",150,1]]},
+  office:{number:"05",title:"Pracovna / herna",kicker:"Patro · 16:35",time:"16:35",description:"Štěpánova hra měla přesně tehdy dvouminutovou pauzu. Toho se drží celý případ.",cast:[["stepan","72%",150,1]]},
+  playroom:{number:"06",title:"Dětský pokoj",kicker:"Patro · 16:38",time:"16:38",description:"Elisabeth často směňuje skutečnost a hru. Tady ale vysloví jeden důležitý detail.",cast:[["elisabeth","72%",118,.74]]}
 };
 
 const interviews = {
   eliska:{
-    opening:"Tyhle plechy jsme dali na linku kolem čtvrt, nebo něco po. Já jsem jenom chtěla, aby se všecko před Vánoci uklidilo.",
+    opening:"Cukroví jsem připravila dříve odpoledne. Plechy jsem nechala v kuchyni vychladnout, protože se obvykle odnášejí až těsně před návštěvou.",
     topics:[
-      {label:"Poslední viděné plechy",question:"Kdy jsi naposledy viděla všechny plechy dohromady?",answer:"Když jsem šla nahoru skládat prádlo. Bylo krátce po čtvrt. V kuchyni nebyl nikdo jiný než já a ty plechy."},
-      {label:"Co se stalo v 16:18?",question:"Kde ses zdržela, když se to stalo?",answer:"Byla jsem v ložnici. Pak jsem šla po schodech dolů a potkala Štěpána. Nesl něco pod tričkem a řekl mi, že jde dát do garáže nabíječku."},
-      {label:"Kdo teď vzbuzuje podezření?",question:"Komu bys nevěřila, že seděl na místě?",answer:"Valča stále přecházela mezi kuchyní a obývákem. A Štěpánovi jsem neviděla nabíječku, jen na papíru něco kulatého a kuchyňský ubrousek."}
+      {label:"Poslední viděné plechy",question:"Kdy jsi naposledy viděla plechy plné?",answer:"Asi ve 16:05, než jsem šla do ložnice složit prádlo. Potom jsem už v kuchyni nebyla. Asi o čtvrt hodiny později jsem Blance řekla, že plechy zůstaly na lince."},
+      {label:"Co se stalo v 16:18?",question:"Co jsi viděla kolem 16:18?",answer:"Vyšla jsem z ložnice a na schodech jsem potkala Štěpána. Přidržoval si prázdný plech pod tričko. Řekl mi, že jde vzít nabíječku, ale nabíječku jsem u něj neviděla."},
+      {label:"Koho podezíráš?",question:"Kdo podle tebe nelhal o tom, co dělal?",answer:"Jiří seděl u hokeje a Štěpán tvrdil, že hraje. Jenže Štěpán nebyl v herně, když jsem ho potkala u kuchyně. A na tričku měl drobek perníku."}
     ]
   },
   dominik:{
-    opening:"Já kouřím jen ve sklepní kuřárně. Nic jsem si odtamtud nevzal, jen telefon a popelník.",
+    opening:"Ve sklepní kuřárně jsem byl od čtvrt hodiny do půl páté. Kouřil jsem, nikam jsem nechodil.",
     topics:[
-      {label:"Co jsi slyšel?",question:"Jaké zvuky ses zdržel ve sklepě?",answer:"O půl páté jsem slyšel, že někdo několikrát přešel po schodech. Pak bylo krátké cinknutí plechu. Šel jsem nahoru až po něm."},
-      {label:"Kdo šel nahoru?",question:"Viděl jsi ho, než vstoupil do kuchyně?",answer:"Viděl jsem bílou slezinu trička. Myslel jsem, že je to Štěpánův, má ten tmavě modrý hrudník. U kuchyně se zastavil jen na jednu chvíli."},
-      {label:"Kdo je podezřelý?",question:"Kterému z nás bys to dal?",answer:"Štěpán říkal, že celou dobu hraje. Ale slyšel jsem, že hrací zvuky zmizely. Potom se ozval šustot ubrousku a cinkání."}
+      {label:"Co jsi slyšel?",question:"Co jsi slyšel u schodů kolem 16:18?",answer:"Nejdřív kroky nahoru, pak kovové cinknutí. A ještě předtím se z pracovny ozval zvuk, jako když se Xbox vypne z hry."},
+      {label:"Koho jsi viděl?",question:"Viděl jsi po návratu nahoru někoho?",answer:"Na chvíli jsem se zastavil u obýváku. Štěpán šel po schodech nahoru do pracovny. Měl modré tričko a v ruce malý tác."},
+      {label:"Koho podezíráš?",question:"Můžou si ostatní být jistí?",answer:"Je možné, že někdo šel nahoru kvůli nabíječce. Štěpán ale nebyl u Xboxu, i když tvrdil opak. Cinkání z kuchyně mu sedí do času."}
     ]
   },
   elisabeth:{
-    opening:"Já jsem Anýsek! Já nešla k cukroví. Robot měl prázdnou ruku.",
+    opening:"Já jsem Anýsek! Hrála jsem si s robotem a panenkou. Cukroví jsem nebrala.",
     topics:[
-      {label:"Co jsi viděla?",question:"Co jsi viděla kolem kuchyně?",answer:"Viděla jsem Štípečka. Někde nesl velký kulatý domeček a měl modrý žebříček na tričku. Říkala jsem mu, ať je nedá robotovi."},
-      {label:"Co jsi slyšela?",question:"Co se ozvalo, když procházel?",answer:"Cink, cink a potom: „Elisabeth, pojď sem.“ Já jsem šla a on říkal „Anýsek“ jako já. Vzal jednu panenku a utekl do herny."},
-      {label:"Koho vidíš ve hře?",question:"Kdo prohrál panenku a cukroví?",answer:"Štípeček. Ale panenka měla chuť na perníček. Já jsem už spíš Anýsek než zloděj cukroví."}
+      {label:"Co jsi viděla?",question:"Co jsi viděla kolem pracovny?",answer:"Štípeček šel z kuchyně do své herny. Pod tričko si cpál plech a říkal mi, že to nesmím nikomu vyzradit."},
+      {label:"Co jsi slyšela?",question:"Co se ozvalo, když se vracel?",answer:"Cink, cink, a Štěpán řekl: „Jdi si hrát.“ Já jsem potom šla k panence a potkala jsem ho, jak nese prázdný plech zpátky."},
+      {label:"Koho podezíráš?",question:"Kdo podle tebe v tom měl prsty?",answer:"Štípeček. Ale on mi dal robotovi jeden kousek, tak jsem nesměla na něj žalovat. Teď to ale řeknu: já jsem Anýsek."}
     ]
   },
   stepan:{
-    opening:"Hrál jsem Xbox. Celou dobu jsem seděl v pracovně. Nabíječku jsem opravdu bral, ale do kuchyně jsem nesel nic.",
+    opening:"Celou dobu jsem hrál Xbox. Jednou jsem šel pro telefon, ale do kuchyně jsem nešel.",
     topics:[
-      {label:"Xboxový záznam",question:"Můžeš potvrdit, že se během hry nic nestalo?",answer:"Měl jsem pauzu asi minutu a půl. Hra se odpojila, takže jsem šel do chodby pro nabíječku. Když jsem se vrátil, pokračoval jsem."},
-      {label:"Co víš o plechách?",question:"Viděl jsi, kam se plechy pohnuly?",answer:"Ne. Eliška mi řekla, že je má na lince. Valča fotila kuchyň. Jiří seděl u hokeje a Dominik byl dole."},
-      {label:"Co jsi dělal po pauze?",question:"Co se ozvalo po 16:18?",answer:"Pustil jsem multiplayer. Když jsem došel k monitoru, slyšel jsem Elisabeth. Přinesl jsem ji panenku z herny, ale cukroví jsem nebral."}
+      {label:"Pauza ve hře",question:"Co se stalo kolem 16:18?",answer:"Hra měla přestávku. Šel jsem si pro nabíječku do kuchyně, pak jsem se rychle vrátil do pracovny."},
+      {label:"Co jsi vzal z kuchyně?",question:"Bylo v ruce něco jiného než nabíječka?",answer:"Jen malý ubrousek a mobil. Cukroví jsem nebral. Když jsem viděl Elišku, řekl jsem jí, že přinesu nabíječku."},
+      {label:"Kdo tě mohl vidět?",question:"Komu podle tebe bys mohl věřit, že tě viděl?",answer:"Valča seděla u obýváku a mohli jsme se potkat. Jiří šel od hokeje do chodby. Nenazval by mě ale zlodějem bez důkazů."}
     ]
   },
   valca:{
-    opening:"Já si všímám detailů, takže mi celé rodinné vyprávění připadá zvláštní. Ale já seděla v obýváku.",
+    opening:"Seděla jsem v obýváku a sledovala, co se děje kolem kuchyně. Někdo šel po schodech, ale nejprve jsem nepoznala kdo.",
     topics:[
-      {label:"Tvůj pohled z gauče",question:"Co jsi viděla z obýváku?",answer:"Viděla jsem kuchyňské dveře a časem i někoho, kdo šel po schodech nahoru. Tvář jsem neviděla. Štěpán měl modré tričko, stejné jako ten, kdo prošel."},
-      {label:"Tvá fotka",question:"Kdy jsi udělala fotku plechů?",answer:"Ve 16:16 jsem fotila plechy. Byly ještě celé. Na stole byl taky ubrousek s modrým okrajem. Štěpán říkal, že ho mám vzít do garáže."},
-      {label:"Koho podezíráš?",question:"Na koho ukazuje tvá paměť?",answer:"Eliška byla nahoře a pak dole. Štěpán chodil po herně. Jiří zvedl ramena, jako by něco skrýval. Já ale tvrdím jen to, co jsem viděla."}
+      {label:"Co jsi viděla?",question:"Viděla jsi Štěpána někde kolem kuchyně?",answer:"Asi ve 16:18 jsem viděla jeho modré tričko u schodů. Někdo nesl plech pod oblečením a ruka byla bílá od mouky."},
+      {label:"Co jsi slyšela?",question:"Co se stalo pak?",answer:"Cinkl plech o zábradlí a Štěpán se rychle otočil. Pak šel nahoru do pracovny. Jeho Xbox byl zrovna v pauze."},
+      {label:"Koho podezíráš?",question:"Kdo jiný mohl být u schodů?",answer:"Jiří byl u hokeje a šel pak teprve do kuchyně pro světlou lampičku. Eliška byla nahoře a Dominik dole. Štěpán se mi tedy nejvíc nesrovnal."}
     ]
   },
   jiri:{
-    opening:"Ať si každý myslí, co chce, já většinu odpoledne seděl u hokeje a zvedl jsem se jen na krátké chvíle.",
+    opening:"Hokej jsem sledoval v obýváku. Tehdy jsem šel jen na dvě minutky pro náhradní dálkové ovládání.",
     topics:[
-      {label:"Tvůj pohyb",question:"Vzpomeneš si, kdy jsi byl pryč?",answer:"Přerušil jsem zápas asi po čtvrt na pět. Šel jsem pro světlo a zastavil se u kuchyně, ale nic jsem si nebral. Štěpán tehdy rychlešel z herny."},
-      {label:"Co se dělo v herně?",question:"Viděl jsi Štěpána u Xboxu?",answer:"Jo, jen na moment. Controller měl v ruce, ale obrazovka byla v pauze. Pak jsem šel zpátky a slyšel jsem, že se vrátil do kuchyně."},
-      {label:"Kdo podle tebe zradil čas?",question:"Komu nesedí tvá a jeho vlastní vzpomínka?",answer:"Štěpánovi. Tvrdí, že šel jen pro nabíječku, ale Eliška ho viděla odcházet od kuchyně. A Dominic slyšel cinkání plechu přesně ve stejné minutě."}
+      {label:"Kdy ses zvedl?",question:"Kdy jsi během hokeje odešel z obýváku?",answer:"Asi ve 16:17. Chtěl jsem si vzít telefon z pracovny. Na cestě jsem zastavil u kuchyně a všiml jsem si, že plechy už jsou prázdné."},
+      {label:"Koho jsi potkal?",question:"Viděl jsi Štěpána?",answer:"Potkal jsem ho na schodech. Když šel dolů, držel tác přitisknutý k hrudi. Když jsem se ptal, co to má, řekl mi, že jde dát cukroví do lednice."},
+      {label:"Kdo tě ovlivnil?",question:"Proč jeho verze nesedí?",answer:"Štěpán říká, že šel jen pro nabíječku, ale já ho viděl s tácem. Nabíječka s prázdným plechem nesouvisí. Když jsem ho nechal, šel zpátky nahoru."}
     ]
   }
 };
@@ -296,11 +296,11 @@ function accuse(id) {
   document.getElementById("solution").innerHTML = `
     <strong>Jak to dává smysl:</strong>
     <ol>
-      <li>Štěpán tvrdí, že celou dobu hrál Xbox. Záznam ale ukazuje pauzu přesně 16:17–16:19.</li>
-      <li>Eliška ho v tu chvíli potkala u kuchyně s ubrouskem a kulatým předmětem pod tričkem.</li>
-      <li>Valča viděla modré tričko u schodů přesně ve chvíli, kdy šel Štěpán z herny.</li>
-      <li>Dominik slyšel cinknutí plechu, když Štěpán býval nahoře. Jiří ho viděl mimo hernu.</li>
-      <li>Štěpán cukroví odnesl do herny, trochu ochutnal a prázdné plechy přinesl zpátky, aby to znovu zamotal.</li>
+      <li>Štěpán říká, že celou dobu hrál Xbox. Jeho přehrání ale ukazuje pauzu právě od 16:17 do 16:19.</li>
+      <li>Eliška ho potkala u kuchyně, když nesl plech pod tričko. K vysvětlení o nabíječce neměl žádnou nabíječku.</li>
+      <li>Valča viděla stejné modré tričko u schodů a slyšela kovové cinknutí plechu.</li>
+      <li>Dominik potvrdil kroky i zvuk plechu ve stejnou dobu. Jiří potkal Štěpána na schodech s tácem v ruce.</li>
+      <li>Štěpán cukroví odnesl do pracovny, ochutnal ho a prázdné plechy dostal zpátky do kuchyně, aby zakryl, co udělal.</li>
     </ol>`;
   document.getElementById("resultModal").classList.remove("hidden");
 }
